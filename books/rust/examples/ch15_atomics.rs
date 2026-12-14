@@ -1,6 +1,6 @@
-//! Глава 15. Атомарные операции и порядок памяти.
+//! Chapter 15. Atomic operations and memory ordering.
 //!
-//! Запуск: cargo run --example ch15_atomics
+//! Run: cargo run --example ch15_atomics
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -11,7 +11,7 @@ const ITERS: usize = 200_000;
 const THREADS: usize = 8;
 
 fn main() {
-    // --- 15.1. AtomicUsize: аппаратный атомик, дешевле мьютекса под нагрузкой ---
+    // --- 15.1. AtomicUsize: a hardware atomic, cheaper than a mutex under load ---
     let atomic = Arc::new(AtomicUsize::new(0));
     let t = Instant::now();
     let mut hs = vec![];
@@ -29,7 +29,7 @@ fn main() {
     let d_atomic = t.elapsed();
     println!("AtomicUsize(Relaxed): {} (за {d_atomic:?})", atomic.load(Ordering::SeqCst));
 
-    // --- Сравнение: тот же счётчик под Mutex ---
+    // --- Comparison: the same counter under a Mutex ---
     let m = Arc::new(Mutex::new(0usize));
     let t = Instant::now();
     let mut hs = vec![];
@@ -47,10 +47,10 @@ fn main() {
     let d_mutex = t.elapsed();
     println!("Mutex<usize>:         {} (за {d_mutex:?})", *m.lock().unwrap());
 
-    // --- 15.2. Иллюстрация публикации данных через Release/Acquire ---
-    // Поток-производитель заполняет данные и лишь потом ставит флаг Release;
-    // потребитель читает флаг Acquire и видит данные. Relaxed здесь был бы
-    // ошибкой (см. главу 15.2).
+    // --- 15.2. Illustration of publishing data via Release/Acquire ---
+    // The producer thread fills the data and only then sets the Release flag;
+    // the consumer reads the Acquire flag and sees the data. Relaxed here would be
+    // a mistake (see chapter 15.2).
     let data = Arc::new(AtomicUsize::new(0));
     let ready = Arc::new(std::sync::atomic::AtomicBool::new(false));
     {
@@ -58,7 +58,7 @@ fn main() {
         let ready = Arc::clone(&ready);
         thread::spawn(move || {
             data.store(42, Ordering::Relaxed);
-            ready.store(true, Ordering::Release); // публикация
+            ready.store(true, Ordering::Release); // publication
         });
     }
     while !ready.load(Ordering::Acquire) {

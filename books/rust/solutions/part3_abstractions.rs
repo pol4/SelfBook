@@ -1,19 +1,19 @@
-//! Практикум, часть III — решения: абстракции нулевой стоимости.
+//! Practicum, Part III — solutions: zero-cost abstractions.
 //!
-//! Запуск: cargo run --release --example sol_part3_abstractions
+//! Run: cargo run --release --example sol_part3_abstractions
 //!
-//! З1. Свой итератор и сравнение с ручным циклом.
-//! З2. Мономорфизация vs dyn: скорость и размер.
-//! З3. Парсер выражений на enum с полным match.
-//! З4. Трейт с ассоциированным типом и методом по умолчанию.
+//! Task 1. A custom iterator and comparison with a manual loop.
+//! Task 2. Monomorphization vs dyn: speed and size.
+//! Task 3. An expression parser on an enum with an exhaustive match.
+//! Task 4. A trait with an associated type and a default method.
 
-#![allow(dead_code)] // некоторые типы/методы оставлены для наглядности
+#![allow(dead_code)] // some types/methods are kept for illustration
 
 use std::hint::black_box;
 use std::time::Instant;
 
 // ===========================================================================
-// З1. Свой итератор: числа Фибоначчи. `sum()` по нему — те же циклы.
+// Task 1. A custom iterator: Fibonacci numbers. `sum()` over it — the same loops.
 // ===========================================================================
 struct Fib {
     a: u64,
@@ -55,7 +55,7 @@ fn fib_sum_loop(n: usize) -> u64 {
 }
 
 // ===========================================================================
-// З2. Статика vs динамика.
+// Task 2. Static vs dynamic.
 // ===========================================================================
 trait Compute {
     fn compute(&self, x: u64) -> u64;
@@ -89,7 +89,7 @@ fn run_dyn(op: &dyn Compute, n: u64) -> u64 {
 }
 
 // ===========================================================================
-// З3. Парсер арифметики: рекурсивный спуск, enum-узлы, полный match.
+// Task 3. An arithmetic parser: recursive descent, enum nodes, exhaustive match.
 // ===========================================================================
 #[derive(Debug)]
 enum Expr {
@@ -107,13 +107,13 @@ fn eval(e: &Expr) -> i64 {
 }
 
 // ===========================================================================
-// З4. Ассоциированный тип + метод по умолчанию.
+// Task 4. Associated type + default method.
 // ===========================================================================
 trait Container {
     type Item;
     fn first(&self) -> Option<&Self::Item>;
     fn is_empty(&self) -> bool {
-        // метод по умолчанию, общий для всех реализаций
+        // default method, common to all implementations
         self.first().is_none()
     }
 }
@@ -148,7 +148,7 @@ fn main() {
         std::mem::size_of::<AddOne>(), std::mem::size_of::<&dyn Compute>());
 
     println!("\n== З3. Парсер выражений ==");
-    // (1 + 2) * 3  как дерево:
+    // (1 + 2) * 3  as a tree:
     let e = Expr::Mul(
         Box::new(Expr::Add(Box::new(Expr::Num(1)), Box::new(Expr::Num(2)))),
         Box::new(Expr::Num(3)),

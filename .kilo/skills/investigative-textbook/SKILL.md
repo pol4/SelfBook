@@ -1,256 +1,256 @@
 ---
 name: investigative-textbook
-description: Автор «учебника-исследования» для произвольной предметной области. Использовать, когда нужен не линейный нарратив/туториал вида «как сделать X», а текст-исследование, который восстанавливает модель наших знаний об области — с центральным вопросом, ортогональными осями-принципами, выводом решений из ограничений, явными стоимостями и компромиссами, допущениями, границами применимости, внутренними противоречиями, открытыми вопросами, прогрессивными обобщениями и финальным конспектом. Подходит для тем, где читатель — практик, желающий понять причины, ограничения и цену решений, а не запомнить правила.
+description: Author an "investigative textbook" for an arbitrary subject domain. Use when the user wants not a linear narrative/tutorial of the "how to do X" kind, but an investigation-style text that reconstructs the model of our knowledge about the domain — with a central question, orthogonal axes/principles, decisions derived from constraints, explicit costs and trade-offs, assumptions, boundaries of applicability, internal contradictions, open questions, progressive generalizations, and a final summary. Suits topics where the reader is a practitioner who wants to understand the reasons, limits, and price of decisions rather than memorize rules.
 ---
 
-# Скилл: Учебник-исследование
+# Skill: The Investigative Textbook
 
-## 0. Что это и чем отличается от обычного учебника
+## 0. What it is and how it differs from an ordinary textbook
 
-**Обычный учебник** — это нарратив: «вот понятие → вот как им пользоваться → вот примеры». Знание подаётся как готовый набор правил; причины, цена и границы остаются за кадром.
+**An ordinary textbook** is a narrative: "here is a concept → here is how to use it → here are examples." Knowledge is served as a ready-made set of rules; the reasons, the price, and the boundaries stay out of sight.
 
-**Учебник-исследование** — это реконструкция *модели знаний* об области. Читатель проходит путь, на котором:
+**An investigative textbook** is a reconstruction of the *model of knowledge* about the domain. The reader travels a path on which:
 
-- сначала формулируется **проблема**, породившая область, и **центральный вопрос**, на который область отвечает;
-- затем вводится **малое число ортогональных принципов (осей)**, из которых выводится всё остальное;
-- каждое решение сопровождается **выводом из ограничений** (физики, математики, экономики, безопасности, истории) — «почему именно так, а не иначе»;
-- у каждого решения указана **цена и компромисс**;
-- явно названы **допущения**, **границы применимости** и **режимы отказа**;
-- показаны **внутренние противоречия**, конкурирующие подходы и **открытые вопросы**;
-- по ходу текста делаются **прогрессивные обобщения** (модель растёт вместе с изложением);
-- в финале приводится **полная карта области** — конспект, который *выводится* из предыдущего, без новых идей.
+- first the **problem** that gave rise to the domain and the **central question** it answers are stated;
+- then a **small number of orthogonal principles (axes)** is introduced, from which everything else is derived;
+- every decision is accompanied by a **derivation from constraints** (physics, mathematics, economics, security, history) — "why this way and not otherwise";
+- every decision carries a **cost and a trade-off**;
+- the **assumptions**, **boundaries of applicability**, and **failure modes** are named explicitly;
+- the **internal contradictions**, competing approaches, and **open questions** are shown;
+- **progressive generalizations** are made as the text unfolds (the model grows with the exposition);
+- in the end a **complete map of the domain** is given — a summary that is *derived* from the preceding text, with no new ideas.
 
-Результат — не «знаю, как писать код», а «понимаю, почему область устроена именно так, где она ломается, чем платит и что остаётся нерешённым».
+The result is not "I know how to write code" but "I understand why the domain is the way it is, where it breaks, what it costs, and what remains unsolved."
 
-> [!IMPORTANT] Главный инвариант
-> Текст — это **исследование**, а не рассказ. Ни одно утверждение не подаётся как постулат: либо оно *выводится* из ограничений/принципов, либо явно помечается как допущение или открытый вопрос.
+> [!IMPORTANT] The core invariant
+> The text is an **investigation**, not a story. No statement is presented as a postulate: it is either *derived* from the constraints/principles, or explicitly flagged as an assumption or an open question.
 
-## 1. Когда применять
+## 1. When to apply
 
-Применяй, когда:
+Apply it when:
 
-- пользователь просит «учебник/книгу/курс» по области, и цель — **глубокое понимание**, а не быстрый старт;
-- читатель — **практик из смежной области** (инженер, математик, специалист по безопасности, предметник), которому нужны причины, цена и границы, а не только синтаксис/API;
-- важно вскрыть **допущения и противоречия**, а не сгладить их;
-- тема имеёт **слой обоснований** (инженерия, наука, стандарты, безопасность), на который можно опереться.
+- the user asks for a "textbook/book/course" on a domain and the goal is **deep understanding**, not a quick start;
+- the reader is a **practitioner from an adjacent field** (engineer, mathematician, security specialist, domain expert) who needs the reasons, the price, and the boundaries, not just syntax/API;
+- it matters to surface **assumptions and contradictions** rather than smooth them over;
+- the topic has a **layer of justification** (engineering, science, standards, security) to lean on.
 
-Не применяй, если нужен короткий how-to, справочник API или маркетинговый обзор — там нарратив уместен.
+Do not apply it when a short how-to, an API reference, or a marketing overview is needed — there a narrative is appropriate.
 
-## 2. Инварианты метода (что обязано присутствовать)
+## 2. Invariants of the method (what must be present)
 
-Пронумерованы; каждый проверяется в чек-листе (§7).
+Numbered; each is checked in the checklist (§7).
 
-1. **Проблема прежде решения.** Начало — не определения, а *напряжение/боль*, породившая область.
-2. **Один центральный вопрос + 3–7 ортогональных осей.** Вся область выводится из малого числа принципов; каждая сущность области — комбинация осей.
-3. **Вывод, а не постулат.** Каждое решение обосновывается ограничениями: «почему так, а не иначе».
-4. **Стоимость и компромисс.** У каждого решения — цена (время, память, сложность, риск, когнитивная нагрузка, деньги) и что получено взамен.
-5. **Явные допущения.** Что область предполагает о мире; при каких условиях выводы верны.
-6. **Границы применимости и режимы отказа.** Где модель перестаёт работать; что она *не* решает (честная граница).
-7. **Противоречия и конкуренция.** Тензии, школы, исторические развилки, нерешённые проблемы — без причёсывания.
-8. **Прогрессивные обобщения.** ≥3 промежуточных «синтеза», консолидирующих модель по мере изложения.
-9. **Финальный конспект.** Полная карта модели, явно следующая из текста (каждый тезис имеет якорь в главе).
-10. **Проверяемость.** Эксперименты/задачи/артефакты, на которых читатель проверяет модель; ответы отделены от условий.
+1. **Problem before solution.** The opening is not definitions but the *tension/pain* that gave rise to the domain.
+2. **One central question + 3–7 orthogonal axes.** The whole domain is derived from a small number of principles; every entity of the domain is a combination of the axes.
+3. **Derivation, not postulate.** Every decision is justified by constraints: "why this way and not otherwise."
+4. **Cost and trade-off.** Every decision has a price (time, memory, complexity, risk, cognitive load, money) and states what is gained in return.
+5. **Explicit assumptions.** What the domain assumes about the world; under what conditions the conclusions hold.
+6. **Boundaries of applicability and failure modes.** Where the model stops working; what it does *not* solve (an honest boundary).
+7. **Contradictions and competition.** Tensions, schools, historical forks, unsolved problems — without smoothing them over.
+8. **Progressive generalizations.** ≥3 intermediate "syntheses" that consolidate the model as the exposition proceeds.
+9. **Final summary.** A complete map of the model that clearly follows from the text (every thesis has an anchor in a chapter).
+10. **Verifiability.** Experiments/exercises/artifacts by which the reader checks the model; answers separated from the prompts.
 
-## 3. Модель знаний (схема, которую агент заполняет ДО письма)
+## 3. Knowledge model (the schema the agent fills in BEFORE writing)
 
-Это ядро метода. Сначала агент *извлекает и структурирует* знания, потом *выводит* из них текст. Заполни все поля; пустое поле — сигнал о пробеле в исследовании.
+This is the core of the method. First the agent *extracts and structures* the knowledge, then *derives* the text from it. Fill in every field; an empty field is a signal of a gap in the investigation.
 
 ```yaml
-domain:            # область/подобласть (что именно моделируем)
-reader_profile:    # кто читатель, какие у него уже есть знания
-problem:           # какая боль/потребность породила область
-central_question:  # один вопрос, на который отвечает область
-axes:              # 3–7 ортогональных принципов; из них выводится всё
+domain:            # domain/subdomain (what exactly we are modeling)
+reader_profile:    # who the reader is, what they already know
+problem:           # what pain/need gave rise to the domain
+central_question:  # the one question the domain answers
+axes:              # 3-7 orthogonal principles; everything is derived from them
   - axis: ...
-    statement: ...      # формулировка принципа
-    implies: [...]      # какие сущности/решения из него следуют
-invariants:        # законы/теоремы/инварианты области (точные формулировки)
-assumptions:       # на что область опирается (явно и неявно)
-constructions:     # сущности/конструкции области и их отображение на оси
+    statement: ...      # the formulation of the principle
+    implies: [...]      # which entities/decisions follow from it
+invariants:        # laws/theorems/invariants of the domain (precise statements)
+assumptions:       # what the domain relies on (explicitly and implicitly)
+constructions:     # entities/constructions of the domain, mapped onto the axes
   - name: ...
     axis: ...
-    cost: ...           # цена в терминах области
-    alternative: ...     # что было бы иначе, почему отвергнуто
-    limit: ...           # где перестаёт работать
-boundaries:        # жёсткие границы применимости (нельзя превзойти)
-tensions:          # внутренние противоречия, компромиссы, конкурирующие школы
-open_questions:    # что не решено / спорно
-history:           # ключевые развилки и почему выбраны
-glossary:          # термины области ↔ бытовые/смежные понятия
-practices:         # эксперименты/задачи для проверки модели
+    cost: ...           # the cost in the domain's own terms
+    alternative: ...     # what it would be otherwise, why rejected
+    limit: ...           # where it stops working
+boundaries:        # hard boundaries of applicability (cannot be exceeded)
+tensions:          # internal contradictions, trade-offs, competing schools
+open_questions:    # what is unsolved / disputed
+history:           # the key forks and why they were chosen
+glossary:          # domain terms <-> everyday/adjacent concepts
+practices:         # experiments/exercises to test the model
 ```
 
-> [!TIP] Тест на целостность модели
-> Для каждой конструкции должно быть заполнено `axis + cost + alternative + limit`. Если хотя бы одно поле пусто — в тексте появится «постулат» или «магия», что запрещено.
+> [!TIP] Model-integrity test
+> For every construction, `axis + cost + alternative + limit` must be filled in. If even one field is empty, the text will contain a "postulate" or "magic," which is forbidden.
 
-## 4. Структура текста (каркас книги)
+## 4. Text structure (the skeleton of the book)
 
-1. **Предисловие.** Для кого; центральный вопрос; перечень осей; легенда обозначений/врезок.
-2. **Введение в инструментарий.** Как читатель будет проверять модель (среда, инструменты, данные, измеримость).
-3. **Части I..N.** Кластеры осей/подобластей. Главы внутри — по шаблону §6.1.
-4. **«Синтез части» после каждой части.** Промежуточное обобщение: что установлено, какие принципы следуют, как выглядит модель сейчас (со диаграммой/таблицей, обновляющейся по ходу).
-5. **Финальная глава «Полная карта области».** Конспект: центральный вопрос → оси → инварианты → границы → противоречия; таблица «сущность → ось → стоимость → зачем»; итог в одном абзаце.
-6. **Практикум.** Творческие задания (измерить/спроектировать/сломать/доказать/защитить). **Ответы — отдельным разделом**, не рядом с условиями.
-7. **Приложения.** Глоссарий-маппинг; «декодер» типичных ошибок/крайних случаев; сводная таблица стоимостей; шпаргалка модели в один разворот; (при необходимости) обзор синтаксиса/терминологии области.
+1. **Preface.** For whom; the central question; the list of axes; a legend of the notation/callouts.
+2. **Introduction to the tooling.** How the reader will check the model (environment, tools, data, measurability).
+3. **Parts I..N.** Clusters of axes/subdomains. Chapters inside follow the template in §6.1.
+4. **"Part synthesis" after each part.** An intermediate generalization: what is established, which principles follow, what the model looks like now (with a diagram/table that evolves as you go).
+5. **Final chapter "The complete map of the domain."** A summary: central question → axes → invariants → boundaries → contradictions; a table "entity → axis → cost → why"; a one-paragraph conclusion.
+6. **Practicum.** Creative exercises (measure/design/break/prove/defend). **Answers in a separate section**, not next to the prompts.
+7. **Appendices.** A mapping glossary; a "decoder" of typical errors/edge cases; a summary cost table; a one-spread cheat sheet of the model; (if needed) an overview of the domain's syntax/terminology.
 
-## 5. Рабочий процесс агента (пошагово)
+## 5. The agent's workflow (step by step)
 
-**Шаг 0. Рамка.** Зафиксировать `domain`, `reader_profile`, язык, формат поставки (md/pdf), глубину, доступные артефакты.
+**Step 0. Frame.** Fix `domain`, `reader_profile`, language, delivery format (md/pdf), depth, available artifacts.
 
-**Шаг 1. Извлечение модели.** Заполнить схему §3. Явно пометить, где знания твёрдые, где спорные, где пробел.
+**Step 1. Extract the model.** Fill in the schema in §3. Mark explicitly where the knowledge is solid, where it is disputed, where there is a gap.
 
-**Шаг 2. Редукция к осям.** Свести область к 3–7 ортогональным осям. Проверить: (а) оси независимы; (б) каждая конструкция = комбинация осей; (в) ничего важного не потеряно. Если оси пересекаются — переформулировать.
+**Step 2. Reduce to axes.** Reduce the domain to 3–7 orthogonal axes. Check: (a) the axes are independent; (b) every construction = a combination of the axes; (c) nothing important is lost. If the axes overlap, reformulate them.
 
-**Шаг 3. Карты.** Собрать «карту стоимостей» (сущность → цена → зачем) и «карту альтернатив» (решение → что взамен → почему отвергнуто).
+**Step 3. Maps.** Assemble a "cost map" (entity → price → why) and an "alternatives map" (decision → what instead → why rejected).
 
-**Шаг 4. Честность.** Выписать `boundaries`, `tensions`, `open_questions`, `history`. Именно здесь текст перестаёт быть рекламой области.
+**Step 4. Honesty.** Write out `boundaries`, `tensions`, `open_questions`, `history`. This is exactly where the text stops being an advertisement for the domain.
 
-**Шаг 5. План.** Разбить на части/главы по осям. Порядок: от проблемы к следствиям; от фундамента к практике; от простого к сложному. Каждой главе — свой «шаг модели».
+**Step 5. Plan.** Break it into parts/chapters by the axes. Order: from problem to consequences; from foundation to practice; from simple to complex. Each chapter gets its own "step of the model."
 
-**Шаг 6. Письмо.** Писать главы по шаблону §6.1. После каждой части — «Синтез части» (§6.3), обновляющий модель.
+**Step 6. Writing.** Write chapters using the template in §6.1. After each part — a "Part synthesis" (§6.3) that updates the model.
 
-**Шаг 7. Конспект.** Написать финальную главу. Проверить обратные ссылки: каждый тезис конспекта должен иметь якорь в главе; новых идей быть не должно.
+**Step 7. Summary.** Write the final chapter. Check the back-references: every thesis of the summary must have an anchor in a chapter; there must be no new ideas.
 
-**Шаг 8. Практикум и приложения.** Задания + отдельные ответы; глоссарий; декодер ошибок; шпаргалка.
+**Step 8. Practicum and appendices.** Exercises + separate answers; glossary; error decoder; cheat sheet.
 
-**Шаг 9. Верификация.** Прогнать чек-лист §7; провести факт-чекинг (числа, даты, имена, версии, единицы); при наличии кода — собрать и запустить примеры и решения.
+**Step 9. Verification.** Run the checklist in §7; do fact-checking (numbers, dates, names, versions, units); if there is code, build and run the examples and solutions.
 
-## 6. Шаблоны
+## 6. Templates
 
-### 6.1. Шаблон главы
-
-```
-## Глава K. <Название как вопрос или тезис>
-### K.1. Проблема/напряжение (зачем эта глава)
-### K.2. Конструкция/идея области (что именно)
-### K.3. Почему так, а не иначе (вывод из ограничений)
-### K.4. Стоимость и компромисс
-### K.5. Сравнение с альтернативами (A vs B vs C)
-### K.6. Границы и режимы отказа (что НЕ решает)
-### Почему так, а не иначе (сводка)        # таблица
-### Задачи                                  # с разбором, collapsible
-```
-
-### 6.2. Шаблон врезки (типология)
-
-- **NOTE** — уточнение/дополнительный факт.
-- **TIP** — практический приём.
-- **IMPORTANT** — ключевой тезис, из которого всё выводится.
-- **WARNING** — распространённая ошибка/ловушка.
-- **CAUTION** — опасная практика (риск/уязвимость/необратимость).
-
-### 6.3. Шаблон «Синтез части»
+### 6.1. Chapter template
 
 ```
-## Синтез части N. <что именно обобщается>
-- Что установлено (список).
-- Какие принципы/инварианты из этого следуют.
-- Обновление модели (диаграмма/таблица).
-- Что пока НЕ закрыто (мостик к следующей части).
+## Chapter K. <A title as a question or a thesis>
+### K.1. The problem/tension (why this chapter)
+### K.2. The construction/idea of the domain (what exactly)
+### K.3. Why this way and not otherwise (derivation from constraints)
+### K.4. Cost and trade-off
+### K.5. Comparison with alternatives (A vs B vs C)
+### K.6. Boundaries and failure modes (what it does NOT solve)
+### Why this way and not otherwise (summary)   # table
+### Exercises                                   # with worked solutions, collapsible
 ```
 
-### 6.4. Шаблон финального конспекта
+### 6.2. Callout template (typology)
+
+- **NOTE** — a clarification / additional fact.
+- **TIP** — a practical technique.
+- **IMPORTANT** — a key thesis everything is derived from.
+- **WARNING** — a common mistake/trap.
+- **CAUTION** — a dangerous practice (risk/vulnerability/irreversibility).
+
+### 6.3. "Part synthesis" template
 
 ```
-1. Один вопрос.
-2. N осей (таблица: ось → формулировка → откуда).
-3. Инварианты/теоремы (точные формулировки).
-4. Границы и режимы отказа.
-5. Противоречия и открытые вопросы.
-6. Карта: сущность → ось → стоимость → зачем (таблица).
-7. Итог в одном абзаце.
+## Part N synthesis. <what exactly is generalized>
+- What is established (a list).
+- Which principles/invariants follow from it.
+- An update of the model (diagram/table).
+- What is NOT yet closed (a bridge to the next part).
 ```
 
-### 6.5. Шаблон «карточки знания» (заполняется в §3)
+### 6.4. Final-summary template
 
-> `<сущность>` отвечает на вопрос `<ось>`, стоит `<цена>`; альтернатива — `<что иначе>`, отвергнута потому что `<причина>`; перестаёт работать при `<граница>`.
+```
+1. One question.
+2. N axes (table: axis -> statement -> where it comes from).
+3. Invariants/theorems (precise statements).
+4. Boundaries and failure modes.
+5. Contradictions and open questions.
+6. Map: entity -> axis -> cost -> why (table).
+7. A one-paragraph conclusion.
+```
 
-## 7. Критерии качества (чек-лист)
+### 6.5. "Knowledge card" template (filled in §3)
 
-Проверь по пунктам — при провале любого пункта вернись к §5:
+> `<entity>` answers the question `<axis>`, costs `<price>`; the alternative is `<what instead>`, rejected because `<reason>`; it stops working at `<boundary>`.
 
-- [ ] Есть **центральный вопрос** и **оси**; все ключевые сущности выводятся из осей.
-- [ ] Для каждой конструкции заполнены: **причина, стоимость, альтернатива, граница**.
-- [ ] **Допущения** перечислены явно.
-- [ ] Есть раздел(ы) о **границах применимости** и **режимах отказа**.
-- [ ] Есть раздел(ы) о **противоречиях, конкурирующих подходах и открытых вопросах**.
-- [ ] ≥3 **прогрессивных синтеза** по ходу текста.
-- [ ] **Финальный конспект** выводится из текста (нет новых идей; есть якоря).
-- [ ] Нет «магии» и «просто запомните» — всё либо выведено, либо помечено как допущение.
-- [ ] Терминологический **маппинг** (глоссарий) присутствует.
-- [ ] **Проверяемость**: примеры/эксперименты воспроизводимы; **ответы отделены** от условий.
-- [ ] Отсутствует нарративная вода («представьте, что вы…», истории ради историй).
+## 7. Quality criteria (checklist)
 
-## 8. Антипаттерны (чего избегать)
+Check item by item — if any item fails, go back to §5:
 
-- Линейный нарратив «как сделать X», где причины и цена не названы.
-- Постулаты и «правила» без вывода.
-- Скрытые допущения (читатель не знает, когда модель верна).
-- Умолчание о границах, противоречиях и открытых вопросах (текст превращается в рекламу).
-- Смешение задач и ответов.
-- «Стоимость не важна» — у всего есть цена; если не названа, читатель заплатит вслепую.
-- Подмена исследования пересказом документации.
+- [ ] There is a **central question** and **axes**; all key entities are derived from the axes.
+- [ ] For every construction, **reason, cost, alternative, boundary** are filled in.
+- [ ] **Assumptions** are listed explicitly.
+- [ ] There is a section(s) on **boundaries of applicability** and **failure modes**.
+- [ ] There is a section(s) on **contradictions, competing approaches, and open questions**.
+- [ ] ≥3 **progressive syntheses** along the text.
+- [ ] The **final summary** is derived from the text (no new ideas; anchors present).
+- [ ] No "magic" and no "just remember it" — everything is either derived or flagged as an assumption.
+- [ ] A terminological **mapping** (glossary) is present.
+- [ ] **Verifiability**: examples/experiments are reproducible; **answers are separated** from the prompts.
+- [ ] No narrative fluff ("imagine you are…", stories for stories' sake).
 
-## 9. Параметры (для произвольной области)
+## 8. Anti-patterns (what to avoid)
 
-Задаются в начале работы:
+- A linear "how to do X" narrative where the reasons and the price are not named.
+- Postulates and "rules" without derivation.
+- Hidden assumptions (the reader does not know when the model holds).
+- Silence about boundaries, contradictions, and open questions (the text turns into an advertisement).
+- Mixing exercises and answers.
+- "Cost doesn't matter" — everything has a price; if it is not named, the reader pays blindly.
+- Substituting investigation with a retelling of the documentation.
 
-| Параметр | Пример | Влияет на |
+## 9. Parameters (for an arbitrary domain)
+
+Set at the start of the work:
+
+| Parameter | Example | Affects |
 |---|---|---|
-| `domain` | «протокол TCP», «сжатие данных», «криптография», «язык Rust» | всё содержание |
-| `reader_profile` | практик из смежной области | уровень объяснений, аналогии |
-| `language` | ru / en | язык текста |
-| `deliverable` | markdown (+ PDF) | формат, верстка |
-| `depth` | обзор / глубокий разбор | число глав, детализация |
-| `artifacts` | код/данные/эксперименты | наличие практикума и проверки |
-| `axes_count` | 3–7 | структура частей |
-| `conventions` | набор врезок, нумерация, якоря | стиль |
+| `domain` | "the TCP protocol", "data compression", "cryptography", "the Rust language" | all the content |
+| `reader_profile` | a practitioner from an adjacent field | the level of explanation, analogies |
+| `language` | ru / en | the language of the text |
+| `deliverable` | markdown (+ PDF) | format, layout |
+| `depth` | overview / deep dive | number of chapters, detail |
+| `artifacts` | code/data/experiments | presence of a practicum and verification |
+| `axes_count` | 3–7 | the structure of the parts |
+| `conventions` | the set of callouts, numbering, anchors | style |
 
-## 10. Мини-пример применения (другая область — сжатие данных)
+## 10. A mini-example of application (another domain — data compression)
 
-Чтобы показать переносимость, заполним схему §3 кратко:
+To show portability, fill in the schema in §3 briefly:
 
 ```yaml
-domain: сжатие без потерь (lossless)
-problem: избыточность данных дороже хранения и передачи
-central_question: как представить данные меньшим числом бит, сохранив точную восстановимость?
+domain: lossless data compression
+problem: data redundancy costs more than storage and transmission
+central_question: how to represent data with fewer bits while preserving exact recoverability?
 axes:
-  - axis: модель источника        # вероятности/контекст символов
-  - axis: энтропийное кодирование  # отображение вероятностей в коды
-  - axis: словарь/структура        # повторы, паттерны
-  - axis: метаданные/накладные     # цена описания модели
+  - axis: source model            # symbol probabilities/context
+  - axis: entropy coding           # mapping probabilities to codes
+  - axis: dictionary/structure     # repetitions, patterns
+  - axis: metadata/overhead        # the cost of describing the model
 invariants:
-  - "нельзя сжать ниже энтропии источника (Шеннон) — жёсткая граница"
-assumptions: статистическая модель источника отражает реальные данные
+  - "you cannot compress below the entropy of the source (Shannon) — a hard boundary"
+assumptions: the statistical source model reflects the real data
 constructions:
   - name: RLE
-    axis: словарь/структура
-    cost: почти нулевая цена CPU
-    alternative: энтропийное кодирование
-    limit: раздувает данные без длинных повторов
-  - name: Хаффман
-    cost: O(n log n), таблица кодов
-    limit: целые биты на символ — не достигает энтропии
+    axis: dictionary/structure
+    cost: near-zero CPU cost
+    alternative: entropy coding
+    limit: bloats data with no long runs
+  - name: Huffman
+    cost: O(n log n), a code table
+    limit: whole bits per symbol — does not reach the entropy
   - name: LZ77/LZ78
-    axis: словарь/структура
-    limit: слаб на данных без повторов
-  - name: арифметическое кодирование
-    axis: энтропийное кодирование
-    cost: выше CPU/сложность
-    limit: требует точной модели; ошибки накопления
-boundaries: случайные данные несжимаемы; слишком сложная модель вредит (переобучение)
-tensions: степень сжатия ↔ скорость; универсальность ↔ оптимальность под данные
-open_questions: как выбирать/адаптировать модель онлайн
+    axis: dictionary/structure
+    limit: weak on data without repetitions
+  - name: arithmetic coding
+    axis: entropy coding
+    cost: higher CPU/complexity
+    limit: requires an accurate model; accumulation errors
+boundaries: random data is incompressible; an overly complex model hurts (overfitting)
+tensions: compression ratio <-> speed; universality <-> optimality for the data
+open_questions: how to choose/adapt the model online
 ```
 
-Из этой схемы уже видно структуру будущей книги: оси → главы, инвариант → «честная граница», пары «сущность/альтернатива/граница» → таблицы «почему так», `tensions` → отдельный раздел о компромиссах. Метод не зависит от предмета.
+The structure of the future book is already visible from this schema: axes → chapters, the invariant → the "honest boundary," the "entity/alternative/boundary" triples → the "why this way" tables, `tensions` → a separate section on trade-offs. The method does not depend on the subject.
 
-## 11. Как использовать этот скилл
+## 11. How to use this skill
 
-- **Как скилл Kilo.** Файл лежит в `.kilo/skills/investigative-textbook/SKILL.md`; он подхватывается автоматически и загружается, когда задача совпадает с `description`.
-- **Как постановка задачи (промпт).** Скопируй §2–§8 в запрос и добавь заполненную модель §3 для своей области. Агент сначала извлечёт модель (§3), затем по §5 построит текст по каркасу §4.
-- **Минимальный вызов.**
-  > «Построй учебник-исследование по области `<DOMAIN>` для читателя `<PROFILE>`. Сначала заполни модель знаний по схеме, затем напиши книгу по каркасу; обязательны оси, стоимости, допущения, границы, противоречия, прогрессивные синтезы и финальный конспект; практикум с отдельными ответами.»
+- **As a Kilo skill.** The file lives at `.kilo/skills/investigative-textbook/SKILL.md`; it is picked up automatically and loaded when a task matches the `description`.
+- **As a task statement (prompt).** Copy §2–§8 into your request and add the filled-in model from §3 for your domain. The agent will first extract the model (§3), then build the text along the skeleton in §4.
+- **Minimal invocation.**
+  > "Build an investigative textbook on the domain `<DOMAIN>` for the reader `<PROFILE>`. First fill in the knowledge model using the schema, then write the book along the skeleton; axes, costs, assumptions, boundaries, contradictions, progressive syntheses, and a final summary are mandatory; a practicum with separate answers."
 
-> [!IMPORTANT] Суть в одном предложении
-> Учебник-исследование — это **не рассказ о том, как устроена область, а восстановление модели наших знаний о ней**: с вопросом, осями, выводом из ограничений, ценой, допущениями, границами и противоречиями, — где читатель в конце видит целостную картину, честно следующую из всего предыдущего.
+> [!IMPORTANT] The essence in one sentence
+> An investigative textbook is **not a story about how a domain is structured, but a reconstruction of the model of our knowledge about it**: with a question, axes, derivation from constraints, price, assumptions, boundaries, and contradictions — where the reader ends up seeing a coherent picture that honestly follows from everything before it.

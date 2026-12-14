@@ -1,9 +1,9 @@
-//! Глава 3. Три ответа на проблему памяти: детерминизм освобождения.
+//! Chapter 3. Three answers to the memory problem: deterministic deallocation.
 //!
-//! Запуск: cargo run --example ch03_approaches
+//! Run: cargo run --example ch03_approaches
 //!
-//! Показываем главное преимущество владения над GC: освобождение
-//! происходит ровно в момент выхода из области видимости.
+//! We show the main advantage of ownership over GC: deallocation
+//! happens exactly at the moment of leaving the scope.
 
 struct Resource {
     name: &'static str,
@@ -20,12 +20,12 @@ fn main() {
     {
         let _r = Resource { name: "файл/сокет/ключ" };
         println!("  ресурс жив, работаем...");
-    } // <-- здесь ровно один вызов drop, без сборщика мусора
+    } // <-- here there is exactly one drop call, without a garbage collector
     println!("вышли из области видимости — ресурс уже освобождён");
 
-    // Освобождение в порядке, обратном созданию (как в C++ RAII):
+    // Deallocation in reverse order of creation (as in C++ RAII):
     println!("порядок drop при вложенности:");
     let _a = Resource { name: "a" };
     let _b = Resource { name: "b" };
-    // при выходе из main: сначала b, потом a
+    // on exiting main: first b, then a
 }

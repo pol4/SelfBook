@@ -1,10 +1,10 @@
-//! Глава 17. Философия ошибок: Result, panic, кастомные типы.
+//! Chapter 17. The philosophy of errors: Result, panic, custom types.
 //!
-//! Запуск: cargo run --example ch17_errors
+//! Run: cargo run --example ch17_errors
 
 use std::fmt;
 
-/// Типизированная ошибка «вручную» (без thiserror — только std).
+/// A typed error "by hand" (without thiserror — only std).
 #[derive(Debug)]
 enum ConfigError {
     Io(std::io::Error),
@@ -40,7 +40,7 @@ fn load_number(path: &str) -> Result<i64, ConfigError> {
 }
 
 fn main() {
-    // Ожидаемый отказ — это значение, а не паника.
+    // An expected failure is a value, not a panic.
     match load_number("/etc/hostname") {
         Ok(n) => println!("число: {n}"),
         Err(e) => println!("ожидаемая ошибка: {e}"),
@@ -50,8 +50,8 @@ fn main() {
         Err(e) => println!("обработали отказ: {e}"),
     }
 
-    // panic! — только для нарушения инварианта (это баг, а не данные).
-    // Управляемо перехватываем, чтобы показать разницу:
+    // panic! — only for a violated invariant (it is a bug, not data).
+    // We catch it in a controlled way to show the difference:
     let r = std::panic::catch_unwind(|| panic!("инвариант нарушен"));
     println!("паника перехвачена? {}", r.is_err());
 }

@@ -1,91 +1,58 @@
 # SelfBook
 
-**Самообучение через написание книг агентом — под свой собственный уровень знаний.**
+**Self-education by writing your own textbooks with an AI agent — tailored to your own level of knowledge.**
 
-> «Смысл — в интеграции знания, а не в накоплении болота фактов.»
+> "The point is integrating knowledge, not hoarding a swamp of facts."
 
-SelfBook — это идея и метод: не читать чужие учебники, а **написать себе учебник самому**, с
-помощью ИИ-агента, настроенного под то, что вы уже знаете. На выходе — не поваренная книга
-рецептов, а *модель предметной области*: почему всё устроено именно так, где границы, чем за это
-платят, в чём натяжки и что остаётся нерешённым.
+SelfBook is an idea and a method: instead of reading someone else's textbook, **write your own**, with an AI agent tuned to what you already know. The result is not a cookbook of recipes but a *model of the domain*: why things are the way they are, where the limits are, what you pay for them, where the stretches are, and what remains unsolved.
 
-*English summary: [jump below](#in-english).*
+*Русская версия: [README.ru.md](README.ru.md).*
 
 ---
 
-## Зачем
+## Why
 
-Изучаю Rust. Язык нравится — учебники категорически нет. Наверно, дело в лени: терпеть не могу,
-когда нужно «просто запомнить». Смысл — в интеграции знания, а не в накоплении болота фактов.
+I'm learning Rust. I love the language — I can't stand the textbooks. Probably it's laziness: I hate being told to "just remember it." The point is integrating knowledge, not hoarding a swamp of facts.
 
-В итоге с помощью агента я написал себе учебник сам.
+So, with an agent's help, I wrote myself a textbook.
 
-## Что за подход (ключевые фишки)
+## What the approach is (key ideas)
 
-- **Он для меня.** Опирается на то, что я уже знаю (электроника, операционные системы,
-  безопасность, математика), и явно предполагает, что чего-то я не знаю вообще.
-- **Не поваренная книга, а «почему так».** Заточен на *причины* решений, а не на рецепты.
-- **Понять → вывести.** Даёт не запоминать, а, поняв принцип, **выводить** факты из базового знания.
-- **Моделирование предметной области.** Это не нарратив и не перечень разрозненных фактов, а
-  постепенно строящаяся **единая модель** — с промежуточными остановками, на каждой из которых
-  возникает связная и функциональная карта знания.
-- **Честность модели.** Ограничения, неполнота, натяжки и внутренние противоречия названы явно, а
-  не спрятаны за бодрым тоном.
+- **It's for me.** It builds on what I already know (electronics, operating systems, security, mathematics) and explicitly assumes there are things I don't know at all.
+- **Not a cookbook, but "why this way."** It targets the *reasons* behind decisions, not the recipes.
+- **Understand → derive.** It lets you not memorize but, once you grasp the principle, **derive** facts from base knowledge.
+- **Modeling the domain.** It is neither a narrative nor a list of disconnected facts, but a **single model** built up gradually — with intermediate stops, at each of which a coherent and functional map of the knowledge appears.
+- **Honesty of the model.** Limits, incompleteness, stretches, and internal contradictions are stated explicitly, not hidden behind an upbeat tone.
 
-## Что в репозитории
+## What's in this repository
 
-| Путь | Что это |
+| Path | What it is |
 |---|---|
-| [`books/rust/`](books/rust/) | Первая книга: **«Rust: от транзисторов до безопасности»** — markdown, весь код и решения |
-| [`books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf`](books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf) | Готовая книга (книжный формат A4, ~135 страниц) |
-| [`books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md) | Исходник книги (markdown) |
-| [`.kilo/skills/investigative-textbook/SKILL.md`](.kilo/skills/investigative-textbook/SKILL.md) | **Метод как скилл для ИИ-агента** — переносится на любую предметную область |
-| [`books/rust/README.md`](books/rust/README.md) | Как запускать код и пересобирать PDF |
+| [`books/rust/`](books/rust/) | The first book: **"Rust: From Transistors to Safety"** — markdown, all code and solutions |
+| [`books/rust/Rust_from_transistors_to_safety.pdf`](books/rust/Rust_from_transistors_to_safety.pdf) | The finished book (A4 book layout, ~135 pages) — **English** |
+| [`books/rust/Rust_from_transistors_to_safety.md`](books/rust/Rust_from_transistors_to_safety.md) | The book source (markdown) — **English** |
+| [`books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md) | Russian original |
+| [`.kilo/skills/investigative-textbook/SKILL.md`](.kilo/skills/investigative-textbook/SKILL.md) | **The method as an agent skill** — portable to any domain |
+| [`books/rust/README.md`](books/rust/README.md) | How to run the code and rebuild the PDF |
 
-### Что за метод (очень кратко)
+### The method (in one minute)
 
-Вместо нарратива — **учебник-исследование**: центральный вопрос → 3–7 ортогональных осей-принципов →
-вывод решений из ограничений → явная стоимость и компромиссы → допущения, границы, противоречия и
-открытые вопросы → прогрессивные обобщения → финальный конспект. Полное описание и рабочий процесс
-агента — в [скилле](.kilo/skills/investigative-textbook/SKILL.md).
+Instead of a narrative — an **investigative textbook**: a central question → 3–7 orthogonal axes/principles → decisions derived from constraints → explicit cost and trade-offs → assumptions, boundaries, contradictions and open questions → progressive syntheses → a final summary. The full description and the agent workflow are in the [skill](.kilo/skills/investigative-textbook/SKILL.md).
 
-> [!IMPORTANT] Главный инвариант
-> Текст — это **исследование**, а не рассказ. Ни одно утверждение не подаётся как постулат: либо оно
-> *выводится* из принципов и ограничений, либо явно помечается как допущение или открытый вопрос.
+> [!IMPORTANT] The core invariant
+> The text is an **investigation**, not a story. No statement is presented as a postulate: it is either *derived* from the principles and constraints, or explicitly flagged as an assumption or an open question.
 
-## Идея и планы
+## Idea and plans
 
-Мне чертовски понравилась эта идея для сложных предметных областей: **отказ от нарративного описания
-в пользу отстранённого моделирования** — с пониманием ограничений, неполноты и натяжек. Планирую
-применить подход и к другим интересным мне областям, где лень не даёт дочитать стандартные учебники.
+I absolutely loved this idea for complex domains: **rejecting narrative description in favor of detached modeling** — with an understanding of limits, incompleteness, and stretches. I plan to apply the approach to other areas that interest me, where laziness keeps me from finishing standard textbooks.
 
-Если метод пригодится — пользуйтесь скиллом и делайте свои книги. Репозиторий задуман как дом для
-таких «самоучебников»: `books/<область>/`.
+If the method is useful to you, use the skill and make your own books. The repo is meant to be a home for such "self-textbooks": `books/<domain>/`.
 
-## Как пользоваться
+## How to use
 
-- **Просто почитать:** откройте PDF в [`books/rust/`](books/rust/).
-- **Построить свою книгу:** возьмите [скилл](.kilo/skills/investigative-textbook/SKILL.md) как
-  постановку задачи для агента — опишите область, свой уровень и что вы уже знаете.
-- **Запустить код книги:** см. [`books/rust/README.md`](books/rust/README.md).
-
----
-
-<a name="in-english"></a>
-
-## In English
-
-**SelfBook** — self-education by writing your own textbook with an AI agent, tailored to what you
-already know.
-
-Instead of a narrative tutorial, the agent builds a **model of the domain**: the central question, a
-few orthogonal principles, every decision derived from constraints, its cost and trade-offs, plus
-explicit assumptions, limits, contradictions and open questions — with progressive syntheses and a
-final concise map.
-
-The first book here is **"Rust: From Transistors to Safety"** (in Russian) — see
-[`books/rust/`](books/rust/). The reusable method is the skill at
-[`.kilo/skills/investigative-textbook/SKILL.md`](.kilo/skills/investigative-textbook/SKILL.md).
+- **Just read:** open the PDF in [`books/rust/`](books/rust/).
+- **Build your own book:** take the [skill](.kilo/skills/investigative-textbook/SKILL.md) as a task statement for the agent — describe the domain, your level, and what you already know.
+- **Run the book's code:** see [`books/rust/README.md`](books/rust/README.md).
 
 ## License
 

@@ -1,11 +1,11 @@
-//! Практикум, часть IV — решения: параллелизм и безопасность.
+//! Practicum, Part IV — solutions: concurrency and safety.
 //!
-//! Запуск: cargo run --release --example sol_part4_concurrency
+//! Run: cargo run --release --example sol_part4_concurrency
 //!
-//! З1. Три способа сложить массив параллельно: каналы / Mutex / атомик.
-//! З2. Счётчик на атомиках: Relaxed vs AcqRel vs SeqCst.
-//! З3. Safe-обёртка над C-функцией (FFI) + инварианты.
-//! З4. Гонка данных: почему соответствующий Rust-код не компилируется.
+//! Task 1. Three ways to sum an array in parallel: channels / Mutex / atomic.
+//! Task 2. An atomic counter: Relaxed vs AcqRel vs SeqCst.
+//! Task 3. A safe wrapper over a C function (FFI) + invariants.
+//! Task 4. A data race: why the corresponding Rust code does not compile.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{mpsc, Arc, Mutex};
@@ -15,7 +15,7 @@ use std::time::Instant;
 const N: usize = 4_000_000;
 const T: usize = 8;
 
-/// З1а. Каналы: каждый поток считает свою часть и шлёт результат.
+/// Task 1a. Channels: each thread computes its own part and sends the result.
 fn sum_channels(data: &[u64]) -> u64 {
     let (tx, rx) = mpsc::channel();
     let chunk = data.len().div_ceil(T);
@@ -30,7 +30,7 @@ fn sum_channels(data: &[u64]) -> u64 {
     rx.iter().sum()
 }
 
-/// З1б. Mutex: общий аккумулятор, потоки конкурируют за один лок.
+/// Task 1b. Mutex: a shared accumulator, threads compete for a single lock.
 fn sum_mutex(data: &[u64]) -> u64 {
     let acc = Arc::new(Mutex::new(0u64));
     let chunk = data.len().div_ceil(T);
@@ -40,7 +40,7 @@ fn sum_mutex(data: &[u64]) -> u64 {
             let part = &data[i * chunk..((i + 1) * chunk).min(data.len())];
             s.spawn(move || {
                 let local: u64 = part.iter().copied().sum();
-                *acc.lock().unwrap() += local; // лок берём ОДИН раз на поток
+                *acc.lock().unwrap() += local; // we take the lock ONCE per thread
             });
         }
     });
@@ -48,7 +48,7 @@ fn sum_mutex(data: &[u64]) -> u64 {
     v
 }
 
-/// З1в. Атомик: без мьютекса, неделимый fetch_add.
+/// Task 1c. Atomic: no mutex, an indivisible fetch_add.
 fn sum_atomic(data: &[u64]) -> u64 {
     let acc = Arc::new(AtomicU64::new(0));
     let chunk = data.len().div_ceil(T);
@@ -65,7 +65,7 @@ fn sum_atomic(data: &[u64]) -> u64 {
     acc.load(Ordering::SeqCst)
 }
 
-/// З2. Счётчик на атомиках: сравнение порядков памяти.
+/// Task 2. An atomic counter: comparing memory orderings.
 fn bench_ordering(order: Ordering) -> u64 {
     let c = Arc::new(AtomicU64::new(0));
     let mut hs = vec![];
@@ -84,18 +84,18 @@ fn bench_ordering(order: Ordering) -> u64 {
 }
 
 // ===========================================================================
-// З3. Safe-обёртка над C-функцией.
+// Task 3. A safe wrapper over a C function.
 // ===========================================================================
 mod ffi {
     extern "C" {
-        /// Стандартная библиотечная strlen (наивный пример FFI).
+        /// The standard library strlen (a naive FFI example).
         fn strlen(s: *const std::ffi::c_char) -> usize;
     }
 
-    /// Safe-обёртка: принимает РОВНО &CStr, возвращает длину.
-    /// Инвариант: строка нуль-терминированная и валидна — это гарантирует тип.
+    /// Safe wrapper: takes EXACTLY &CStr, returns the length.
+    /// Invariant: the string is null-terminated and valid — the type guarantees this.
     pub fn c_strlen(s: &std::ffi::CStr) -> usize {
-        // SAFETY: CStr гарантирует нуль-терминацию и валидность указателя.
+        // SAFETY: CStr guarantees null-termination and pointer validity.
         unsafe { strlen(s.as_ptr()) }
     }
 }

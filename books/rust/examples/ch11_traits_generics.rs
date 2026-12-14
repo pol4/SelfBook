@@ -1,11 +1,11 @@
-//! Глава 11. Трейты и дженерики: статика против `dyn`, объекто-безопасность.
+//! Chapter 11. Traits and generics: static vs `dyn`, object safety.
 //!
-//! Запуск: cargo run --example ch11_traits_generics
+//! Run: cargo run --example ch11_traits_generics
 
 trait Summary {
     fn summarize(&self) -> String;
     fn short(&self) -> String {
-        // метод по умолчанию
+        // default method
         self.summarize()
     }
 }
@@ -28,7 +28,7 @@ impl Summary for Tweet {
     }
 }
 
-/// Статика: отдельная копия кода на каждый тип, полный инлайнинг.
+/// Static: a separate copy of the code per type, full inlining.
 fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {
     let mut max = list[0];
     for &x in &list[1..] {
@@ -39,14 +39,14 @@ fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {
     max
 }
 
-/// Динамика: одна функция, косвенный вызов через vtable.
+/// Dynamic: one function, an indirect call through a vtable.
 fn make_noise(item: &dyn Summary) {
     println!("  {}", item.summarize());
 }
 
-// --- Задача 11.1: трейт с `Self` НЕ объекто-безопасен, а с фикс. типом — да. ---
+// --- Task 11.1: a trait with `Self` is NOT object-safe, but with a fixed type it is. ---
 trait Double {
-    fn doubled(&self) -> Self; // возвращает Self -> dyn-несовместим
+    fn doubled(&self) -> Self; // returns Self -> dyn-incompatible
 }
 impl Double for i32 {
     fn doubled(&self) -> i32 {
@@ -55,7 +55,7 @@ impl Double for i32 {
 }
 
 trait Doubler {
-    fn doubled(&self) -> f64; // фиксированный тип -> dyn-совместим
+    fn doubled(&self) -> f64; // fixed type -> dyn-compatible
 }
 impl Doubler for i32 {
     fn doubled(&self) -> f64 {
@@ -79,12 +79,12 @@ fn main() {
     for it in &items {
         make_noise(it.as_ref());
     }
-    // Метод по умолчанию `short` доступен через трейт:
+    // The default method `short` is available through the trait:
     println!("  short: {}", items[0].short());
 
-    // Статика (полное уточнение: у i32 есть оба трейта с методом `doubled`):
+    // Static (fully qualified: i32 has both traits with the method `doubled`):
     println!("Double::doubled(21i32) = {}", Double::doubled(&21i32));
-    // Динамика (объекто-безопасный трейт):
+    // Dynamic (object-safe trait):
     let dyn_items: Vec<&dyn Doubler> = vec![&21i32, &2.5f64];
     for d in dyn_items {
         println!("dyn Doubler::doubled = {}", d.doubled());

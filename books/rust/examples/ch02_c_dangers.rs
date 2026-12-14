@@ -1,14 +1,14 @@
-//! Глава 2. Хроника падений: как те же ошибки выглядят в Rust.
+//! Chapter 2. Chronicle of failures: how the same mistakes look in Rust.
 //!
-//! Запуск: cargo run --example ch02_c_dangers
+//! Run: cargo run --example ch02_c_dangers
 //!
-//! В C эти ситуации — источник UB (см. examples/c/dangers.c).
-//! В Rust это либо ошибка компиляции, либо контролируемая паника.
+//! In C these situations are a source of UB (see examples/c/dangers.c).
+//! In Rust this is either a compilation error or a controlled panic.
 
 fn main() {
-    // 2.1. Пространственная ошибка (выход за границы).
-    // В C: тихая порча соседней памяти. В Rust: паника с точным местом.
-    // Индекс берём через black_box, чтобы компилятор не свернул его заранее.
+    // 2.1. Spatial error (out-of-bounds access).
+    // In C: silent corruption of adjacent memory. In Rust: a panic with an exact location.
+    // We take the index through black_box so the compiler does not fold it in advance.
     let v = [1, 2, 3];
     let i = std::hint::black_box(10usize);
     let result = std::panic::catch_unwind(|| {
@@ -16,18 +16,18 @@ fn main() {
     });
     println!("выход за границы -> паника? {}", result.is_err());
 
-    // 2.3. Временная ошибка (use-after-free) в safe-Rust невозможна:
-    //     код ниже просто не компилируется.
+    // 2.3. A temporal error (use-after-free) is impossible in safe Rust:
+    //     the code below simply does not compile.
     //     let r = { let s = String::from("x"); &s }; // error[E0597]
     // println!("{r}");
 
-    // То же с указателями в unsafe — компилируется, но это ответственность
-    // программиста (глава 16). В safe-коде такой возможности нет вовсе.
+    // The same with pointers in unsafe — it compiles, but that is the programmer's
+    // responsibility (chapter 16). In safe code there is no such possibility at all.
 
-    // 2.4. Гонка данных в safe-Rust не компилируется (глава 14):
+    // 2.4. A data race does not compile in safe Rust (chapter 14):
     //     use std::rc::Rc;
     //     let d = Rc::new(0);
-    //     std::thread::spawn(move || println!("{}", d)); // error: Rc не Send
+    //     std::thread::spawn(move || println!("{}", d)); // error: Rc is not Send
 
     println!("всё, что выше — либо паника, либо ошибка компиляции, но не UB");
 }

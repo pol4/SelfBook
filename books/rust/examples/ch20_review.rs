@@ -1,17 +1,17 @@
-//! Глава 20 и Приложение E. Всё вместе: обзор конструкций языка.
+//! Chapter 20 and Appendix E. All together: an overview of language constructs.
 //!
-//! Запуск: cargo run --example ch20_review
+//! Run: cargo run --example ch20_review
 
 use std::collections::HashMap;
 
-#[derive(Debug, Clone)] // E.13, E.14: derive-макрос
+#[derive(Debug, Clone)] // E.13, E.14: derive macro
 enum Event {
-    Set(String, i32), // E.2: enum-вариант с данными
-    Clear,            // вариант без данных
+    Set(String, i32), // E.2: enum variant with data
+    Clear,            // variant without data
 }
 
 struct Store {
-    data: HashMap<String, i32>, // E.5: составной тип
+    data: HashMap<String, i32>, // E.5: composite type
 }
 
 impl Store {
@@ -19,10 +19,10 @@ impl Store {
         Store { data: HashMap::new() }
     }
 
-    /// Применяет событие; возвращает предыдущее значение (E.8, E.9).
+    /// Applies an event; returns the previous value (E.8, E.9).
     fn apply(&mut self, ev: &Event) -> Option<i32> {
         match ev {
-            // E.4, E.6: match с полным разбором и деструктуризацией
+            // E.4, E.6: match with full analysis and destructuring
             Event::Set(k, v) => self.data.insert(k.clone(), *v),
             Event::Clear => {
                 self.data.clear();
@@ -40,7 +40,7 @@ fn main() {
         Event::Clear,
     ];
     for ev in &events {
-        // E.4, E.6: цикл и паттерн
+        // E.4, E.6: loop and pattern
         if let Some(prev) = s.apply(ev) {
             // E.6: if let
             println!("перезаписано: {prev}");

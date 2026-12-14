@@ -1,51 +1,55 @@
-# Rust: от транзисторов до безопасности
+# Rust: From Transistors to Safety
 
-Книга и код к ней. Часть проекта [SelfBook](../../README.md).
+The book and its code. Part of the [SelfBook](../../README.md) project.
 
-- 📖 **Готовая книга (PDF):** [`Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf`](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf)
-- 📝 **Исходник (markdown):** [`Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md)
-- 💻 **Весь код** разложен так, чтобы каждый пример и каждое решение запускались одной командой.
+- 📖 **Finished book (PDF, English):** [`Rust_from_transistors_to_safety.pdf`](Rust_from_transistors_to_safety.pdf)
+- 📝 **Source (markdown, English):** [`Rust_from_transistors_to_safety.md`](Rust_from_transistors_to_safety.md)
+- 🇷🇺 **Russian original:** [`Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md) · [PDF](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf)
+- 💻 **All the code** is laid out so that every example and every solution runs with a single command.
 
 ```
 .
-├── Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md   # сама книга
-├── Cargo.toml                                         # пакет с примерами и решениями
-├── src/lib.rs                                         # заглушка (чтобы пакет был валиден)
-├── examples/                                          # ВСЕ примеры из книги (по главам)
-│   ├── c/dangers.c                                    #   C-примеры из главы 2 (иллюстративные)
-│   ├── ch01_memory_model.rs   … ch20_review.rs        #   по одному файлу на главу
-└── solutions/                                         # ОТВЕТЫ на практикум (по частям)
-    ├── part1_machine.rs       # часть I:   машина, цена памяти, безопасность
-    ├── part2_core.rs          # часть II:  владение/заимствование/время жизни
-    ├── part3_abstractions.rs  # часть III: итераторы, дженерики, enum-парсер
-    ├── part4_concurrency.rs   # часть IV:  потоки, атомики, FFI
-    └── part5_practice.rs      # часть V:   minikv с журналом (WAL), CI, профиль
+├── Rust_from_transistors_to_safety.md            # the book (English)
+├── Rust_from_transistors_to_safety.pdf           # the book, PDF (English)
+├── Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md   # the book (Russian)
+├── Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf  # the book, PDF (Russian)
+├── Cargo.toml                                    # package with examples and solutions
+├── src/lib.rs                                    # stub (keeps the package valid)
+├── examples/                                     # ALL examples from the book (one file per chapter)
+│   ├── c/dangers.c                               #   C examples from Chapter 2 (illustrative)
+│   └── ch01_memory_model.rs   … ch20_review.rs
+└── solutions/                                    # ANSWERS to the practicum (per part)
+    ├── part1_machine.rs       # part I:   machine, the cost of memory, security
+    ├── part2_core.rs          # part II:  ownership / borrowing / lifetimes
+    ├── part3_abstractions.rs  # part III: iterators, generics, an enum parser
+    ├── part4_concurrency.rs   # part IV:  threads, atomics, FFI
+    └── part5_practice.rs      # part V:   minikv with a write-ahead log (WAL), CI, profiling
 ```
 
-Зависимостей нет — только стандартная библиотека Rust.
+No dependencies — standard library only.
 
-## Требования
+## Requirements
 
-- Rust (stable) — устанавливается через [rustup](https://rustup.rs):
+- Rust (stable) — installed via [rustup](https://rustup.rs):
   ```bash
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-  rustc --version   # 1.70+ (для `div_ceil`, `C`-строк и т. п. желательно свежее)
+  rustc --version   # 1.70+ (recent is preferable, for `div_ceil`, C strings, etc.)
   ```
 
-## Запуск примеров
+## Running the examples
 
-Каждый файл в `examples/` — самостоятельная программа:
+Every file in `examples/` is a standalone program:
 
 ```bash
-cargo run --example ch06_ownership          # владение
-cargo run --example ch07_borrowing          # заимствования
-cargo run --release --example ch01_memory_model   # бенчмарк локальности (лучше в release)
+cargo run --example ch06_ownership          # ownership
+cargo run --example ch07_borrowing          # borrowing
+cargo run --release --example ch01_memory_model   # a locality benchmark (better in release)
 cargo run --example ch16_unsafe_ffi         # unsafe + FFI
 ```
 
-Список всех примеров: `cargo run --example` (или `ls examples/*.rs`).
+List all examples: `cargo run --example` (or `ls examples/*.rs`).
 
-## Запуск ответов на практикум
+## Running the practicum solutions
 
 ```bash
 cargo run --release --example sol_part1_machine
@@ -55,49 +59,50 @@ cargo run --release --example sol_part4_concurrency
 cargo run --release --example sol_part5_practice
 ```
 
-## Тесты и проверки
+## Tests and checks
 
 ```bash
-cargo test --example ch18_tooling      # тесты из главы 18
-cargo test --example ch19_minikv       # тесты проекта minikv
-cargo clippy --examples                # линтер (должен быть чистым)
-cargo fmt                              # форматирование
+cargo test --example ch18_tooling      # tests from Chapter 18
+cargo test --example ch19_minikv       # tests for the minikv project
+cargo clippy --examples                # linter (should be clean)
+cargo fmt                              # formatting
 ```
 
-## Полезные инструменты, упомянутые в книге
+## Useful tools mentioned in the book
 
 ```bash
-cargo install cargo-audit && cargo audit          # уязвимости в зависимостях (гл. 18)
+cargo install cargo-audit && cargo audit          # vulnerabilities in dependencies (Ch. 18)
 rustup +nightly component add miri
-cargo +nightly miri run --example ch16_unsafe_ffi # проверка unsafe-кода (гл. 16)
+cargo +nightly miri run --example ch16_unsafe_ffi # checking unsafe code (Ch. 16)
 ```
 
-Compiler Explorer для сравнения ассемблера: <https://godbolt.org> (выбирайте `rustc`).
+Compiler Explorer for comparing assembly: <https://godbolt.org> (choose `rustc`).
 
-## Сборка PDF
+## Building the PDF
 
-Готовый PDF лежит в корне: `Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf`
-(книжный формат A4: обложка, оглавление с номерами страниц, каждая часть/глава/
-приложение — с новой страницы, цветные врезки, подсветка кода, диаграммы).
+The finished PDF is in this folder: `Rust_from_transistors_to_safety.pdf`
+(book layout, A4: cover, table of contents with page numbers, each part/chapter/appendix
+on a new page, colored callouts, syntax-highlighted code, diagrams).
 
-Пересобрать из markdown:
+Rebuild it from markdown:
 
 ```bash
 python3 tools/pdf/build.py
 ```
 
-Нужны `pandoc` и `weasyprint` (диаграммы Mermaid рендерятся через `npx`):
+Requires `pandoc` and `weasyprint` (Mermaid diagrams are rendered via `npx`):
 
 ```bash
-sudo apt install pandoc        # или: sudo snap install pandoc
-pip install weasyprint         # или: sudo apt install weasyprint
+sudo apt install pandoc        # or: sudo snap install pandoc
+pip install weasyprint         # or: sudo apt install weasyprint
 ```
 
-Стиль книги — `tools/pdf/style.css`, обложка и каркас — `tools/pdf/template.html`.
+The book style is `tools/pdf/style.css`; the cover and skeleton are `tools/pdf/template.html`.
+To build the Russian edition, point `SRC`/`OUT_PDF` in `tools/pdf/build.py` at the Russian files.
 
-## Соответствие «глава → файл»
+## Chapter → file map
 
-| Глава | Пример |
+| Chapter | Example |
 |---|---|
 | 1 | `examples/ch01_memory_model.rs` |
 | 2 | `examples/c/dangers.c`, `examples/ch02_c_dangers.rs` |
@@ -118,9 +123,9 @@ pip install weasyprint         # или: sudo apt install weasyprint
 | 17 | `examples/ch17_errors.rs` |
 | 18 | `examples/ch18_tooling.rs` |
 | 19 | `examples/ch19_minikv.rs` |
-| 20 / Прил. E | `examples/ch20_review.rs` |
+| 20 / App. E | `examples/ch20_review.rs` |
 
-Практикум: `solutions/part1_machine.rs` … `part5_practice.rs` (соответствуют частям I–V).
+Practicum: `solutions/part1_machine.rs` … `part5_practice.rs` (corresponding to Parts I–V).
 
-> Часть C-примеров в `examples/c/` намеренно уязвима — это демонстрация того, чему
-> Rust противопоставляет свою модель. Не используйте их как образец кода.
+> Some C examples in `examples/c/` are deliberately vulnerable — they demonstrate what
+> Rust's model is set against. Do not use them as a code sample.

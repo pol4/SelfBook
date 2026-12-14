@@ -1,36 +1,36 @@
-/* Примеры на C из главы 2 «Хроника падений».
+/* C examples from chapter 2 "Chronicle of failures".
  *
- * Сборка (только для демонстрации; часть кода намеренно уязвима!):
- *     gcc -O0 -o overflow overflow.c   # соберите и запустите ОСТОРОЖНО
+ * Build (for demonstration only; part of the code is intentionally vulnerable!):
+ *     gcc -O0 -o overflow overflow.c   # build and run CAREFULLY
  *
- * Эти файлы не входят в cargo-проект: они показывают, как выглядят
- * ошибки памяти в C, которым Rust противопоставляет свою модель.
+ * These files are not part of the cargo project: they show what memory
+ * errors look like in C, to which Rust contrasts its own model.
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* 2.1. Переполнение буфера: функция не знает длину dst. */
+/* 2.1. Buffer overflow: the function does not know the length of dst. */
 void copy_name(char *dst, char *src) {
     int i = 0;
-    while (src[i] != '\0') {   /* копируем, пока не ноль-терминатор */
+    while (src[i] != '\0') {   /* copy until the null terminator */
         dst[i] = src[i];
         i++;
     }
     dst[i] = '\0';
 }
 
-/* 2.3. Use-after-free: указатель переживает освобождение. */
+/* 2.3. Use-after-free: the pointer outlives the deallocation. */
 void use_after_free(void) {
     char *p = malloc(64);
-    free(p);                 /* память возвращена аллокатору */
-    printf("%s\n", p);       /* обращение к освобождённой памяти */
+    free(p);                 /* memory returned to the allocator */
+    printf("%s\n", p);       /* access to freed memory */
 }
 
 int main(void) {
-    /* Демонстрация переполнения (НЕ запускайте на продакшене!).
-     * Обратите внимание: dst выделен всего на 8 байт, а строка длиннее. */
+    /* Overflow demonstration (do NOT run in production!).
+     * Note: dst is allocated only 8 bytes, but the string is longer. */
     char small[8];
     copy_name(small, "this string is much longer than eight bytes");
     printf("%s\n", small);

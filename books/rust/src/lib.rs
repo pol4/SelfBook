@@ -1,10 +1,10 @@
-//! Заготовка библиотеки для проекта примеров учебника.
+//! A library scaffold for the textbook's example project.
 //!
-//! Весь код примеров и решений лежит в `examples/` и `solutions/`
-//! (см. Cargo.toml). Этот файл существует только чтобы `cargo` считал
-//! пакет корректным.
+//! All the example and solution code lives in `examples/` and `solutions/`
+//! (see Cargo.toml). This file exists only so that `cargo` considers the
+//! package valid.
 
-/// Возвращает версию модели, которую иллюстрирует код примеров.
+/// Returns the version of the model that the example code illustrates.
 pub fn model_version() -> &'static str {
     "Rust: владение + заимствование + времена жизни + Send/Sync + обобщение"
 }

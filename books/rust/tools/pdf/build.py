@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Сборка книжного PDF из markdown учебника.
+"""Build a book-formatted PDF from the textbook markdown.
 
-Требования: pandoc, weasyprint, node/npx (для диаграмм Mermaid).
-  sudo apt install pandoc weasyprint    # или pip install weasyprint
-  # mermaid-cli подтянется через npx автоматически
+Usage:
+    python3 tools/pdf/build.py [en|ru]     # default: en
 
-Запуск:
-  python3 tools/pdf/build.py
+Requirements: pandoc, weasyprint, node/npx (for Mermaid diagrams).
+    sudo apt install pandoc weasyprint    # or pip install weasyprint
 
-Результат: Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf в корне репозитория.
+Output: books/rust/<base>.pdf  (in the same folder as the markdown source).
 
-Что делает:
-  1. Читает markdown-книгу.
-  2. Убирает дублирующее ручное «Содержание» и титульные строки.
-  3. Рендерит диаграммы Mermaid в PNG (кэшируются в tools/pdf/img/).
-  4. Преобразует GitHub-алерты ( > [!NOTE] … ) и <details> в размеченные блоки.
-  5. pandoc(markdown -> HTML) + WeasyPrint(HTML -> PDF) с книжными разрывами
-     страниц (части/главы/приложения — с новой страницы, оглавление — отдельно).
+Pipeline:
+  1. Read the markdown book.
+  2. Drop the manual TOC and title lines (the template supplies the cover).
+  3. Render Mermaid diagrams to PNG (cached per language in tools/pdf/img/<lang>/).
+  4. Convert GitHub alert callouts (> [!NOTE] ...) and <details> into styled blocks.
+  5. pandoc (markdown -> HTML) + WeasyPrint (HTML -> PDF) with book page breaks
+     (parts/chapters/appendices start on a new page; contents on its own page).
 """
 import json
 import os
@@ -27,10 +26,28 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-SRC = os.path.join(ROOT, "Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md")
-OUT_PDF = os.path.join(ROOT, "Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf")
-IMG = os.path.join(HERE, "img")
-MMD = os.path.join(HERE, "mmd")
+LANGS = {
+    "ru": {
+        "base": "Rust_uchebnik_ot_tranzistorov_do_bezopasnosti",
+        "template": "template.html",
+        "title": "Rust: от транзисторов до безопасности",
+    },
+    "en": {
+        "base": "Rust_from_transistors_to_safety",
+        "template": "template.en.html",
+        "title": "Rust: From Transistors to Safety",
+    },
+}
+
+lang = sys.argv[1] if len(sys.argv) > 1 else "en"
+if lang not in LANGS:
+    sys.exit(f"unknown language {lang!r}; use one of {list(LANGS)}")
+cfg = LANGS[lang]
+
+SRC = os.path.join(ROOT, cfg["base"] + ".md")
+OUT_PDF = os.path.join(ROOT, cfg["base"] + ".pdf")
+IMG = os.path.join(HERE, "img", lang)
+MMD = os.path.join(HERE, "mmd", lang)
 
 os.makedirs(IMG, exist_ok=True)
 os.makedirs(MMD, exist_ok=True)
@@ -38,17 +55,24 @@ os.makedirs(MMD, exist_ok=True)
 with open(SRC, encoding="utf-8") as f:
     text = f.read()
 
-# --- 1. Отрезаем титул (делаем свою обложку) ---
-text = text[text.index("## Предисловие"):]
+# --- 1. Drop the title (the cover is produced by the template) ---
+_lines = text.split("\n")
+_cut = 0
+for _i, _l in enumerate(_lines):
+    if _l.startswith("## "):
+        _cut = _i
+        break
+text = "\n".join(_lines[_cut:])
 
-# --- 2. Убираем ручное оглавление (его заменит автогенерируемое) ---
+# --- 2. Drop the manual table of contents (pandoc generates its own) ---
 text = re.sub(
-    r"\n---\n\n## Содержание[\s\S]*?\n---\n\n# Введение\. Рабочая среда",
-    "\n\n# Введение. Рабочая среда",
+    r"\n---\n\n## (?:Содержание|Contents|Table of Contents)[\s\S]*?\n---\n\n# ",
+    "\n\n# ",
     text,
+    count=1,
 )
 
-# --- 3. Mermaid -> PNG ---
+# --- 3. Mermaid -> PNG (per-language cache) ---
 mermaid_blocks = []
 
 
@@ -71,7 +95,7 @@ for i, code in enumerate(mermaid_blocks):
         f.write(code + "\n")
     if os.path.exists(png_path) and os.path.getsize(png_path) > 0:
         ok += 1
-        text = text.replace(f"@@MERMAID{i}@@", f"\n![](img/d{i}.png)\n")
+        text = text.replace(f"@@MERMAID{i}@@", f"\n![](img/{lang}/d{i}.png)\n")
         continue
     cmd = [
         "npx", "-y", "@mermaid-js/mermaid-cli@11",
@@ -82,23 +106,23 @@ for i, code in enumerate(mermaid_blocks):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode == 0 and os.path.exists(png_path):
         ok += 1
-        text = text.replace(f"@@MERMAID{i}@@", f"\n![](img/d{i}.png)\n")
+        text = text.replace(f"@@MERMAID{i}@@", f"\n![](img/{lang}/d{i}.png)\n")
     else:
         print(f"  ! mermaid {i} failed: {r.stderr.strip()[-200:]}")
         text = text.replace(f"@@MERMAID{i}@@", "```\n" + code + "\n```")
-print(f"диаграмм отрендерено: {ok}/{len(mermaid_blocks)}")
+print(f"diagrams rendered: {ok}/{len(mermaid_blocks)}")
 
 # --- 4a. <details> -> fenced div .solution ---
 def repl_details(m):
     summary = re.sub(r"<[^>]+>", "", m.group(1))
-    summary = re.sub(r"\s*\(нажмите.*?\)", "", summary).strip()
+    summary = re.sub(r"\s*\((?:нажмите|click)[^)]*\)", "", summary).strip()
     return f"::: {{.solution}}\n\n**{summary}**\n\n{m.group(2).strip(chr(10))}\n\n:::"
 
 
 text = re.sub(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>",
               repl_details, text, flags=re.S)
 
-# --- 4b. GitHub-алерты -> fenced div .callout (построчно, вне кода) ---
+# --- 4b. GitHub alerts -> fenced div .callout (line-based, outside code) ---
 lines = text.split("\n")
 out, i, in_code = [], 0, False
 alert_re = re.compile(r"^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", re.I)
@@ -128,7 +152,7 @@ while i < len(lines):
         i += 1
 text = "\n".join(out)
 
-# --- 4c. Убираем горизонтальные разделители '---' вне кода ---
+# --- 4c. Drop horizontal rules ('---') outside code ---
 lines = text.split("\n")
 out, in_code = [], False
 for ln in lines:
@@ -141,26 +165,27 @@ for ln in lines:
     out.append(ln)
 text = "\n".join(out)
 
-with open(os.path.join(HERE, "book.md"), "w", encoding="utf-8") as f:
+with open(os.path.join(HERE, f"book.{lang}.md"), "w", encoding="utf-8") as f:
     f.write(text)
 
 # --- 5. pandoc ---
+html = os.path.join(HERE, f"book.{lang}.html")
 r = subprocess.run([
-    "pandoc", "book.md", "-o", "book.html", "--standalone",
-    "--toc", "--toc-depth=2", "--template=template.html",
+    "pandoc", f"book.{lang}.md", "-o", f"book.{lang}.html", "--standalone",
+    "--toc", "--toc-depth=2", f"--template={cfg['template']}",
     "--from=markdown-smart", "--highlight-style=tango", "--resource-path=.",
-    "--metadata", "lang=ru",
-    "--metadata", "title=Rust: от транзисторов до безопасности",
+    "--metadata", f"lang={lang}",
+    "--metadata", f"title={cfg['title']}",
 ], cwd=HERE, capture_output=True, text=True)
 if r.returncode != 0:
     print("pandoc error:\n", r.stderr)
     sys.exit(1)
 
 # --- 6. weasyprint ---
-r = subprocess.run(["weasyprint", "book.html", OUT_PDF], cwd=HERE,
+r = subprocess.run(["weasyprint", html, OUT_PDF], cwd=HERE,
                    capture_output=True, text=True)
 if r.returncode != 0:
     print("weasyprint error:\n", r.stderr[-2000:])
     sys.exit(1)
 
-print(f"PDF готов: {OUT_PDF} ({os.path.getsize(OUT_PDF)/1024:.0f} КБ)")
+print(f"PDF ready: {OUT_PDF} ({os.path.getsize(OUT_PDF)/1024:.0f} KB)")

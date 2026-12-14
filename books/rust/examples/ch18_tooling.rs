@@ -1,14 +1,14 @@
-//! Глава 18. Инструменты: тесты, профили сборки.
+//! Chapter 18. Tooling: tests, build profiles.
 //!
-//! Запуск: cargo run --example ch18_tooling
-//! Тесты:  cargo test --example ch18_tooling
-//! Линтер: cargo clippy --example ch18_tooling
+//! Run: cargo run --example ch18_tooling
+//! Tests:  cargo test --example ch18_tooling
+//! Linter: cargo clippy --example ch18_tooling
 
 fn add(a: i64, b: i64) -> i64 {
     a + b
 }
 
-/// Инвариант: сумма элементов неотрицательного вектора неотрицательна.
+/// Invariant: the sum of the elements of a non-negative vector is non-negative.
 fn sum_nonneg(v: &[u64]) -> u64 {
     v.iter().sum()
 }
@@ -34,7 +34,7 @@ mod tests {
         assert_eq!(sum_nonneg(&v), naive);
     }
 
-    // property-стиль: прогоняем несколько случаев (в реальном проекте — proptest).
+    // property style: we run several cases (in a real project — proptest).
     #[test]
     fn sum_is_monotonic() {
         let base = vec![1u64, 2, 3];
@@ -46,8 +46,8 @@ mod tests {
     #[test]
     #[should_panic]
     fn overflow_panics_in_debug() {
-        // В debug-сборке переполнение во время исполнения — паника (гл. 4.2).
-        // black_box мешает свернуть это на этапе компиляции.
+        // In a debug build, overflow at runtime is a panic (ch. 4.2).
+        // black_box prevents this from being folded at compile time.
         let x = std::hint::black_box(i32::MAX);
         let _ = x + 1;
     }

@@ -1,8 +1,8 @@
-//! Глава 19. Итоговый проект `minikv`: мини-хранилище ключ–значение.
+//! Chapter 19. Final project `minikv`: a mini key-value store.
 //!
-//! Запуск:       cargo run --example ch19_minikv
-//! Тесты:        cargo test --example ch19_minikv
-//! Проверки:     cargo clippy --example ch19_minikv ; cargo audit
+//! Run:          cargo run --example ch19_minikv
+//! Tests:        cargo test --example ch19_minikv
+//! Checks:       cargo clippy --example ch19_minikv ; cargo audit
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -76,7 +76,7 @@ impl Default for Store {
     }
 }
 
-/// Многопоточная запись: разделение владения через Arc, без гонок (Send/Sync).
+/// Multithreaded writing: sharing ownership via Arc, without races (Send/Sync).
 pub fn concurrent_put(store: Arc<Store>, n: usize) {
     let mut handles = vec![];
     for i in 0..n {

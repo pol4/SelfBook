@@ -1,19 +1,19 @@
-//! Глава 1. Компьютер глазами инженера: иерархия памяти и локальность.
+//! Chapter 1. The computer through an engineer's eyes: memory hierarchy and locality.
 //!
-//! Запуск: cargo run --example ch01_memory_model
+//! Run: cargo run --example ch01_memory_model
 //!
-//! Идея: одинаковая асимптотика (O(n)) при разной физической стоимости —
-//! обход Vec подряд быстрее обхода связного списка и «по столбцам».
+//! Idea: the same asymptotics (O(n)) at different physical cost —
+//! traversing a Vec sequentially is faster than traversing a linked list and "column-wise".
 
 use std::hint::black_box;
 use std::time::Instant;
 
-/// Обход непрерывного буфера: последовательные кэш-линии.
+/// Traversal of a contiguous buffer: sequential cache lines.
 fn sum_vec(v: &[u64]) -> u64 {
     v.iter().copied().sum()
 }
 
-/// Обход связного списка: каждый узел — отдельная аллокация.
+/// Traversal of a linked list: each node is a separate allocation.
 fn sum_list(head: &Option<Box<Node>>) -> u64 {
     let mut sum = 0;
     let mut cur = head;
@@ -32,15 +32,15 @@ struct Node {
 fn main() {
     const N: usize = 1_000_000;
 
-    // Непрерывный буфер.
+    // Contiguous buffer.
     let vec: Vec<u64> = (0..N as u64).collect();
-    // Тот же набор данных, но в виде связного списка.
+    // The same data set, but as a linked list.
     let mut list: Option<Box<Node>> = None;
     for v in (0..N as u64).rev() {
         list = Some(Box::new(Node { value: v, next: list }));
     }
 
-    // Прогреваем и меряем (в релизной сборке разница заметнее: --release).
+    // Warm up and measure (the difference is more noticeable in a release build: --release).
     let t0 = Instant::now();
     let s1 = black_box(sum_vec(black_box(&vec)));
     let d_vec = t0.elapsed();
@@ -54,11 +54,11 @@ fn main() {
     println!("Vec   : {:>10?}", d_vec);
     println!("List  : {:>10?}  (обычно в разы медленнее из-за промахов кэша/TLB)", d_list);
 
-    // ВАЖНО (тоже иллюстрация главы 1): у длинного списка из Box деструктор
-    // рекурсивен — обычный drop переполнил бы стек. «Выпрямляем» список,
-    // забирая хвост по одному узлу: освобождение становится итеративным.
+    // IMPORTANT (also an illustration of chapter 1): for a long list of Box, the destructor
+    // is recursive — a normal drop would overflow the stack. We "straighten" the list,
+    // taking the tail one node at a time: deallocation becomes iterative.
     let mut cur = list;
     while let Some(mut node) = cur {
-        cur = node.next.take(); // node без хвоста дропается не рекурсивно
+        cur = node.next.take(); // node without a tail is dropped non-recursively
     }
 }

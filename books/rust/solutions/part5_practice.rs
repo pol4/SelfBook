@@ -1,10 +1,10 @@
-//! Практикум, часть V — решения: инженерия и поставка.
+//! Practicum, Part V — solutions: engineering and delivery.
 //!
-//! Запуск: cargo run --example sol_part5_practice
+//! Run: cargo run --example sol_part5_practice
 //!
-//! З1. Расширяем minikv: append-only журнал (WAL) + восстановление.
-//! З2. CI: конфигурация как данные (печатается; положите в .github/workflows).
-//! З3. Профилирование: методология и что искать.
+//! Task 1. Extending minikv: an append-only log (WAL) + recovery.
+//! Task 2. CI: configuration as data (printed; put it in .github/workflows).
+//! Task 3. Profiling: methodology and what to look for.
 
 use std::collections::HashMap;
 use std::fs::{File, OpenOptions};
@@ -12,8 +12,8 @@ use std::io::{BufRead, BufReader, Write};
 use std::sync::Mutex;
 
 // ===========================================================================
-// З1. KV-хранилище с журналом: каждое изменение дописывается в WAL,
-//     при старте журнал проигрывается заново (recovery).
+// Task 1. A KV store with a log: every change is appended to the WAL,
+//     and at startup the log is replayed (recovery).
 // ===========================================================================
 pub struct WalStore {
     mem: Mutex<HashMap<String, Option<String>>>,
@@ -21,10 +21,10 @@ pub struct WalStore {
 }
 
 impl WalStore {
-    /// Открывает (или создаёт) журнал и восстанавливает состояние.
+    /// Opens (or creates) the log and restores the state.
     pub fn open(path: &str) -> std::io::Result<Self> {
         let mut mem: HashMap<String, Option<String>> = HashMap::new();
-        // Восстановление: проигрываем журнал.
+        // Recovery: replay the log.
         if let Ok(f) = File::open(path) {
             for line in BufReader::new(f).lines() {
                 let line = line?;
@@ -70,7 +70,7 @@ fn parse_record(line: &str) -> Option<(String, Option<String>)> {
 }
 
 // ===========================================================================
-// З2. CI как код: печатаем готовый workflow (положите в .github/workflows/ci.yml).
+// Task 2. CI as code: we print a ready-made workflow (put it in .github/workflows/ci.yml).
 // ===========================================================================
 fn ci_workflow() -> &'static str {
     "\
@@ -98,11 +98,11 @@ fn main() -> std::io::Result<()> {
         let db = WalStore::open(path)?;
         db.put("user", "alice")?;
         db.put("role", "admin")?;
-        db.delete("role")?; // откатываем роль
-        db.put("user", "bob")?; // перезапись
-    } // файл закрывается, но данные уже на диске
+        db.delete("role")?; // roll back the role
+        db.put("user", "bob")?; // overwrite
+    } // the file is closed, but the data is already on disk
 
-    // «Перезапуск»: открываем заново — журнал проигрывается.
+    // "Restart": open again — the log is replayed.
     let db = WalStore::open(path)?;
     println!("  после recovery: user = {:?}", db.get("user"));
     println!("  после recovery: role = {:?} (был удалён)", db.get("role"));

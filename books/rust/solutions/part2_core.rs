@@ -1,21 +1,21 @@
-//! Практикум, часть II — решения: ядро модели (владение/заимствование/время жизни).
+//! Practicum, Part II — solutions: the core of the model (ownership/borrowing/lifetimes).
 //!
-//! Запуск: cargo run --example sol_part2_core
+//! Run: cargo run --example sol_part2_core
 //!
-//! З1. Двусвязный список тремя способами: арена, Rc<RefCell>, unsafe.
-//! З2. split_at_mut: две непересекающиеся изменяемые половины.
-//! З3. Parse-don't-validate: тип, в котором недопустимое состояние невыразимо.
-//! З4. Ниша: Option<&T> == &T, Option<i32> — нет.
+//! Task 1. A doubly linked list in three ways: arena, Rc<RefCell>, unsafe.
+//! Task 2. split_at_mut: two non-overlapping mutable halves.
+//! Task 3. Parse-don't-validate: a type in which an invalid state is unrepresentable.
+//! Task 4. Niche optimization: Option<&T> == &T, Option<i32> — no.
 
-#![allow(dead_code)] // часть полей/методов иллюстративна
+#![allow(dead_code)] // some fields/methods are illustrative
 
 use std::cell::RefCell;
 use std::mem::size_of;
 use std::rc::Rc;
 
 // ===========================================================================
-// З1а. Двусвязный список через арену (индексы в Vec) — идиоматично и быстро.
-//     Никаких Rc/RefCell: владение — у Vec, «ссылки» — это индексы usize.
+// Task 1a. A doubly linked list via an arena (indices into a Vec) — idiomatic and fast.
+//     No Rc/RefCell: ownership belongs to the Vec, "references" are usize indices.
 // ===========================================================================
 mod arena {
     pub struct Node {
@@ -53,7 +53,7 @@ mod arena {
 }
 
 // ===========================================================================
-// З1б. Двусвязный список через Rc<RefCell> — ценой счётчиков и рантайм-проверок.
+// Task 1b. A doubly linked list via Rc<RefCell> — at the cost of counters and runtime checks.
 // ===========================================================================
 mod rc_list {
     use super::*;
@@ -72,7 +72,7 @@ mod rc_list {
 }
 
 // ===========================================================================
-// З2. split_at_mut: компилятор знает, что половины не пересекаются.
+// Task 2. split_at_mut: the compiler knows the halves do not overlap.
 // ===========================================================================
 fn double_both_halves(data: &mut [i32]) {
     let mid = data.len() / 2;
@@ -83,13 +83,13 @@ fn double_both_halves(data: &mut [i32]) {
     for x in right {
         *x *= 3;
     }
-    // Если бы мы попытались получить две &mut на один элемент — компилятор
-    // бы отказал. split_at_mut — это способ доказать непересечение компилятору.
+    // If we tried to obtain two &mut to a single element, the compiler
+    // would refuse. split_at_mut is a way to prove non-overlap to the compiler.
 }
 
 // ===========================================================================
-// З3. Parse-don't-validate: недопустимое состояние невыразимо.
-//     Пароль гарантированно непуст и не длиннее 64 байт — это в типе.
+// Task 3. Parse-don't-validate: an invalid state is unrepresentable.
+//     The password is guaranteed non-empty and no longer than 64 bytes — this is in the type.
 // ===========================================================================
 #[derive(Debug)]
 pub struct NonEmptyPassword(String);
@@ -109,11 +109,11 @@ impl NonEmptyPassword {
         &self.0
     }
 }
-// Функция, принимающая NonEmptyPassword, не может получить пустую строку —
-// проверка выполнена один раз в parse, а не разбросана по коду.
+// A function accepting NonEmptyPassword cannot receive an empty string —
+// the check is performed once in parse, not scattered across the code.
 
 // ===========================================================================
-// З4. Ниша.
+// Task 4. Niche optimization.
 // ===========================================================================
 fn main() {
     println!("== З1. Двусвязный список: три способа ==");

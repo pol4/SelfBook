@@ -1,6 +1,6 @@
-//! Глава 9. Перечисления: размеченные союзы, ниша, полнота match.
+//! Chapter 9. Enums: tagged unions, niche, match exhaustiveness.
 //!
-//! Запуск: cargo run --example ch09_enums
+//! Run: cargo run --example ch09_enums
 
 use std::mem::size_of;
 
@@ -19,7 +19,7 @@ fn area(s: &Shape) -> f64 {
     }
 }
 
-// Задача 9.3: обработчик с полным match.
+// Task 9.3: a handler with an exhaustive match.
 #[derive(Debug)]
 enum Message {
     Text(String),
@@ -36,10 +36,10 @@ fn handle(m: &Message) {
 }
 
 fn main() {
-    // --- 9.1. Размер enum = наибольший вариант + место под метку ---
+    // --- 9.1. The size of an enum = the largest variant + space for the tag ---
     println!("size_of::<Shape>() = {} (Rect=16 + метка, округл. до 8)", size_of::<Shape>());
 
-    // --- 9.2. Ниша: Option<&T> не тяжелее &T ---
+    // --- 9.2. Niche: Option<&T> is no heavier than &T ---
     assert_eq!(size_of::<Option<&i32>>(), size_of::<&i32>());
     assert_eq!(size_of::<Option<Box<i32>>>(), size_of::<Box<i32>>());
     assert_eq!(size_of::<Option<String>>(), size_of::<String>());
@@ -47,7 +47,7 @@ fn main() {
     println!("Option<i32>  = {} байт (ниши нет)", size_of::<Option<i32>>());
     println!("Option<bool> = {} байт", size_of::<Option<bool>>());
 
-    // --- 9.3/9.4. Полнота и разрушение ---
+    // --- 9.3/9.4. Exhaustiveness and destructuring ---
     for s in [Shape::Circle(1.0), Shape::Rect(2.0, 3.0), Shape::Point] {
         println!("площадь = {:.2}", area(&s));
     }

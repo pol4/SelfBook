@@ -1,18 +1,18 @@
-//! Практикум, часть I — решения: машина, цена памяти, безопасность.
+//! Practicum, Part I — solutions: the machine, the cost of memory, safety.
 //!
-//! Запуск: cargo run --release --example sol_part1_machine
+//! Run: cargo run --release --example sol_part1_machine
 //!
-//! Здесь собраны ответы на задания части I:
-//!   З1. Физическая стоимость обхода (кэш-локальность).
-//!   З2. Safe-аналог уязвимой `copy_name`.
-//!   З3. Детектор переполнения: wrapping / checked / saturating.
-//!   З4. Разбор CVE через призму правил модели (текстом ниже).
+//! This file collects the answers to the Part I tasks:
+//!   Task 1. The physical cost of traversal (cache locality).
+//!   Task 2. A safe analog of the vulnerable `copy_name`.
+//!   Task 3. Overflow detector: wrapping / checked / saturating.
+//!   Task 4. Analyzing a CVE through the lens of the model's rules (in the text below).
 
 use std::hint::black_box;
 use std::time::Instant;
 
 // ---------------------------------------------------------------------------
-// З1. Измеряем физическую стоимость: непрерывный буфер vs список vs «по столбцам».
+// Task 1. Measuring the physical cost: a contiguous buffer vs a list vs "by columns".
 // ---------------------------------------------------------------------------
 
 fn sum_slice(v: &[u64]) -> u64 {
@@ -32,13 +32,13 @@ fn sum_list(mut cur: &Option<Box<Node>>) -> u64 {
     s
 }
 
-/// Сумма элементов матрицы в порядке «по строкам» (row-major, хорошо для кэша).
+/// Sum of the matrix elements in "row-major" order (good for the cache).
 fn sum_rows(m: &[Vec<u64>]) -> u64 {
     m.iter().flat_map(|row| row.iter()).copied().sum()
 }
 
-/// Сумма «по столбцам»: прыжки через строки, плохая локальность.
-/// Индексный обход здесь намеренный — он и создаёт плохую локальность.
+/// Sum "by columns": jumping across rows, poor locality.
+/// The index-based traversal here is deliberate — it is what creates the poor locality.
 #[allow(clippy::needless_range_loop)]
 fn sum_cols(m: &[Vec<u64>]) -> u64 {
     let rows = m.len();
@@ -53,12 +53,12 @@ fn sum_cols(m: &[Vec<u64>]) -> u64 {
 }
 
 // ---------------------------------------------------------------------------
-// З2. Safe-аналог уязвимой copy_name: переполнение невозможно по типам.
+// Task 2. A safe analog of the vulnerable copy_name: overflow is impossible by the types.
 // ---------------------------------------------------------------------------
 
-/// Копирует `src` в `dst`, но не более длины `dst`.
-/// Возвращает число скопированных байт. Выход за границы физически невозможен:
-/// длина `dst` — часть типа среза.
+/// Copies `src` into `dst`, but no more than the length of `dst`.
+/// Returns the number of bytes copied. Going out of bounds is physically impossible:
+/// the length of `dst` is part of the slice's type.
 fn safe_copy(dst: &mut [u8], src: &[u8]) -> usize {
     let n = dst.len().min(src.len());
     dst[..n].copy_from_slice(&src[..n]);
@@ -66,7 +66,7 @@ fn safe_copy(dst: &mut [u8], src: &[u8]) -> usize {
 }
 
 // ---------------------------------------------------------------------------
-// З3. Детектор переполнения.
+// Task 3. Overflow detector.
 // ---------------------------------------------------------------------------
 
 fn add_wrapping(a: u8, b: u8) -> u8 {
@@ -97,7 +97,7 @@ fn main() {
     println!("  Vec  : {d_vec:?}");
     println!("  List : {d_list:?}  (медленнее: промахи кэша/TLB на каждом узле)");
 
-    // Рекурсивный Drop длинного Box-списка переполнил бы стек — «выпрямляем».
+    // A recursive Drop of a long Box list would overflow the stack — we "flatten" it.
     let mut cur = list;
     while let Some(mut node) = cur {
         cur = node.next.take();

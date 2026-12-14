@@ -1,21 +1,21 @@
-//! Глава 13. Умные указатели: когда платить осознанно.
+//! Chapter 13. Smart pointers: when to pay consciously.
 //!
-//! Запуск: cargo run --example ch13_smart_pointers
+//! Run: cargo run --example ch13_smart_pointers
 
-#![allow(dead_code)] // часть полей иллюстративна и не читается намеренно
+#![allow(dead_code)] // some fields are illustrative and intentionally unread
 
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex};
 
-// --- 13.1. Box: рекурсивный тип ---
+// --- 13.1. Box: a recursive type ---
 #[derive(Debug)]
 enum List {
     Cons(i32, Box<List>),
     Nil,
 }
 
-// --- задача 13.2: цикл ссылок разрывается через Weak ---
+// --- task 13.2: a reference cycle is broken via Weak ---
 struct Node {
     value: i32,
     next: RefCell<Option<Rc<Node>>>,
@@ -23,18 +23,18 @@ struct Node {
 }
 
 fn main() {
-    // Box разрывает рекурсию размера.
+    // Box breaks the size recursion.
     let list = List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))));
     println!("list = {list:?}");
 
-    // --- 13.2. Rc: общий доступ в одном потоке ---
+    // --- 13.2. Rc: shared access within one thread ---
     let a = Rc::new(5);
-    let b = Rc::clone(&a); // счётчик 1 -> 2, значение одно
+    let b = Rc::clone(&a); // counter 1 -> 2, the value is single
     println!("Rc strong_count = {}", Rc::strong_count(&a));
     drop(b);
     println!("после drop: strong_count = {}", Rc::strong_count(&a));
 
-    // Цикл + Weak:
+    // Cycle + Weak:
     let n1 = Rc::new(Node {
         value: 1,
         next: RefCell::new(None),
@@ -52,12 +52,12 @@ fn main() {
         Rc::weak_count(&n1)
     );
 
-    // --- 13.3. RefCell: внутренняя изменяемость с проверкой в рантайме ---
+    // --- 13.3. RefCell: interior mutability with a runtime check ---
     let cell = RefCell::new(vec![1, 2, 3]);
     cell.borrow_mut().push(4);
     println!("RefCell -> {:?}", cell.borrow());
 
-    // --- 13.4. Arc<Mutex>: разделяемое изменяемое между потоками ---
+    // --- 13.4. Arc<Mutex>: shared mutable state across threads ---
     let counter = Arc::new(Mutex::new(0));
     let mut handles = vec![];
     for _ in 0..10 {
