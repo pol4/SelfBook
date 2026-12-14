@@ -1,0 +1,280 @@
+/* Книжный стиль для PDF: Rust: от транзисторов до безопасности */
+
+/* ---------- Страницы ---------- */
+@page {
+  size: A4;
+  margin: 20mm 18mm 18mm 18mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 9pt;
+    color: #666;
+  }
+  @top-center {
+    content: string(runhead);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 8pt;
+    color: #999;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-center { content: none; }
+  @top-center { content: none; }
+}
+
+/* ---------- Базовый текст ---------- */
+html { font-size: 10.5pt; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "DejaVu Serif", "Liberation Serif", serif;
+  line-height: 1.45;
+  color: #1a1a1a;
+  text-align: justify;
+  hyphens: auto;
+}
+p { margin: 0 0 0.55em 0; }
+
+/* ---------- Титульная страница ---------- */
+.cover {
+  break-after: page;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 22mm;
+  box-sizing: border-box;
+  background: #10243b;
+  color: #f5f7fa;
+}
+.cover-kicker {
+  font-family: "DejaVu Sans", sans-serif;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 12pt;
+  color: #7fc8ff;
+  margin-bottom: 10mm;
+}
+.cover-title {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 34pt;
+  line-height: 1.15;
+  margin: 0 0 10mm 0;
+  color: #ffffff;
+  border: none;
+  padding: 0;
+  break-before: avoid;
+}
+.cover-sub {
+  font-size: 14pt;
+  color: #c8d6e5;
+  line-height: 1.5;
+  margin-bottom: 22mm;
+}
+.cover-meta {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 10pt;
+  color: #8fb4d6;
+  border-top: 1px solid #35597e;
+  padding-top: 5mm;
+}
+
+/* ---------- Заголовки ---------- */
+h1, h2, h3, h4 {
+  font-family: "DejaVu Sans", sans-serif;
+  color: #0d2a45;
+  line-height: 1.25;
+  break-after: avoid;
+  text-align: left;
+  hyphens: none;
+}
+/* Части и особые разделы — с новой страницы */
+h1 {
+  break-before: page;
+  font-size: 22pt;
+  color: #10243b;
+  border-bottom: 3px solid #2f6fb0;
+  padding-bottom: 4mm;
+  margin: 0 0 8mm 0;
+}
+/* Главы, синтезы, приложения, предисловие, послесловие — с новой страницы */
+h2 {
+  break-before: page;
+  font-size: 17pt;
+  color: #14456f;
+  margin: 0 0 5mm 0;
+}
+h3 {
+  font-size: 12.5pt;
+  color: #1c5a8f;
+  margin: 5mm 0 2mm 0;
+}
+h4 { font-size: 11pt; color: #333; margin: 4mm 0 1.5mm 0; }
+/* Оглавление не должно провоцировать разрыв */
+nav#TOC h2 { break-before: avoid; }
+
+/* Титул части («Часть I. …») — по центру страницы-разделителя */
+h1.chapter-part, h1:not(:first-of-type) { }
+
+/* ---------- Оглавление ---------- */
+nav#TOC {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 10pt;
+}
+nav#TOC h2 {
+  font-size: 20pt;
+  color: #10243b;
+  border-bottom: 3px solid #2f6fb0;
+  padding-bottom: 3mm;
+  margin-bottom: 6mm;
+}
+nav#TOC ul { list-style: none; margin: 0; padding-left: 0; }
+nav#TOC ul ul { padding-left: 6mm; }
+nav#TOC li { margin: 0.25em 0; }
+nav#TOC a { color: #1a1a1a; text-decoration: none; }
+nav#TOC a::after {
+  content: leader('.') " " target-counter(attr(href), page);
+  color: #888;
+}
+
+/* ---------- Списки ---------- */
+ul, ol { margin: 0 0 0.6em 0; padding-left: 6mm; }
+li { margin: 0.15em 0; }
+
+/* ---------- Цитаты ---------- */
+blockquote {
+  border-left: 3px solid #cfd8e3;
+  margin: 0.6em 0;
+  padding: 0.1em 0 0.1em 4mm;
+  color: #38424f;
+}
+
+/* ---------- Код ---------- */
+code, pre, .sourceCode {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+}
+/* Инлайновый код */
+code {
+  background: #eef2f6;
+  padding: 0.5px 2px;
+  border-radius: 2px;
+  color: #1f3b57;
+}
+/* Блоки кода: фон/рамка — на внешнем div, отступ — на внутреннем pre.
+   (Совмещение padding и background на ОДНОМ элементе в WeasyPrint 70
+   ломает отрисовку текста — поэтому свойства разнесены по элементам.) */
+div.sourceCode {
+  background: #f6f8fa;
+  border: 1px solid #e2e8ee;
+  border-radius: 4px;
+}
+div.sourceCode pre.sourceCode {
+  padding: 3mm;
+  margin: 0;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+div.sourceCode code.sourceCode {
+  background: transparent;
+  padding: 0;
+  color: #1a1a1a;
+}
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: 0 !important; padding-left: 0 !important; }
+pre, table, .callout, .solution, img, figure { break-inside: avoid; }
+
+/* ---------- Таблицы ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 3mm 0;
+  font-size: 9pt;
+  font-family: "DejaVu Sans", sans-serif;
+}
+th, td {
+  border: 1px solid #c9d4de;
+  padding: 1.6mm 2mm;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #e8f0f8; color: #10243b; font-weight: bold; hyphens: none; }
+tr:nth-child(even) td { background: #f7fafc; }
+
+/* ---------- Врезки-алерты ---------- */
+.callout {
+  margin: 3mm 0;
+  padding: 3mm;
+  border-left: 4px solid #888;
+  border-radius: 4px;
+  background: #f4f6f8;
+}
+.callout-title {
+  display: block;
+  font-family: "DejaVu Sans", sans-serif;
+  font-weight: bold;
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5mm;
+}
+/* Заголовок врезки — первый абзац внутри */
+.callout > p:first-child {
+  font-family: "DejaVu Sans", sans-serif;
+  font-weight: bold;
+  font-size: 9.5pt;
+  color: #10243b;
+  text-align: left;
+  margin-bottom: 1.5mm;
+}
+.callout.note      { border-color: #0969da; background: #ddf4ff; }
+.callout.note > p:first-child      { color: #0a3069; }
+.callout.tip       { border-color: #1a7f37; background: #dafbe1; }
+.callout.tip > p:first-child       { color: #0f5323; }
+.callout.important { border-color: #8250df; background: #fbefff; }
+.callout.important > p:first-child { color: #4a1d96; }
+.callout.warning   { border-color: #9a6700; background: #fff8c5; }
+.callout.warning > p:first-child   { color: #6b4e00; }
+.callout.caution   { border-color: #cf222e; background: #ffebe9; }
+.callout.caution > p:first-child   { color: #8a1720; }
+
+/* ---------- Разборы решений ---------- */
+.solution {
+  margin: 3mm 0;
+  padding: 3mm 3.5mm;
+  border: 1px solid #d7e2ee;
+  border-left: 4px solid #2f6fb0;
+  border-radius: 4px;
+  background: #f5f9ff;
+}
+.solution-title {
+  display: block;
+  font-family: "DejaVu Sans", sans-serif;
+  font-weight: bold;
+  color: #14456f;
+  margin-bottom: 1.5mm;
+}
+.solution > p:first-child {
+  font-family: "DejaVu Sans", sans-serif;
+  color: #14456f;
+  text-align: left;
+  margin-bottom: 1.5mm;
+}
+
+/* ---------- Рисунки (диаграммы) ---------- */
+img {
+  display: block;
+  margin: 4mm auto;
+  max-width: 100%;
+  max-height: 150mm;
+}
+figure { margin: 4mm 0; text-align: center; }
+figcaption { font-size: 8.5pt; color: #666; margin-top: 1mm; }
+
+/* ---------- Прочее ---------- */
+hr { border: none; border-top: 1px solid #d8dee6; margin: 5mm 0; }
+a { color: #1c5a8f; text-decoration: none; }
+strong { color: #10243b; }
+em { font-style: italic; }

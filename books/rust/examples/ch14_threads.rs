@@ -1,0 +1,52 @@
+//! Глава 14. Потоки и «бесстрашный параллелизм».
+//!
+//! Запуск: cargo run --example ch14_threads
+
+use std::sync::mpsc;
+use std::thread;
+
+/// Параллельная сумма через каналы: потоки не делят память,
+/// а передают результаты сообщениями (владение передаётся вместе с данными).
+fn par_sum(data: &[i64], n_threads: usize) -> i64 {
+    let (tx, rx) = mpsc::channel();
+    let chunk = data.len().div_ceil(n_threads);
+    thread::scope(|scope| {
+        for i in 0..n_threads {
+            let tx = tx.clone();
+            let start = i * chunk;
+            let end = (start + chunk).min(data.len());
+            let part = &data[start..end]; // заимствование без копий
+            scope.spawn(move || {
+                tx.send(part.iter().sum::<i64>()).unwrap();
+            });
+        }
+    });
+    drop(tx); // закрыть отправитель, иначе rx.iter() будет ждать вечно
+    rx.iter().sum()
+}
+
+fn main() {
+    // --- 14.5. Каналы mpsc ---
+    let (tx, rx) = mpsc::channel();
+    for i in 0..4 {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            tx.send(i * i).unwrap();
+        });
+    }
+    drop(tx);
+    let squares: Vec<i32> = rx.iter().collect();
+    println!("квадраты (порядок не детерминирован) = {squares:?}");
+
+    // --- задача 14.2: параллельная сумма через scoped-потоки ---
+    let data: Vec<i64> = (1..=1000).collect();
+    let total = par_sum(&data, 8);
+    assert_eq!(total, 500_500);
+    println!("параллельная сумма 1..=1000 = {total}");
+
+    // Замечание: код с `Rc` в потоке НЕ скомпилируется (Rc не Send).
+    // Замените на Arc — и компилятор разрешит:
+    //   use std::sync::Arc;
+    //   let data = Arc::new(5);
+    //   thread::spawn(move || println!("{}", data));
+}

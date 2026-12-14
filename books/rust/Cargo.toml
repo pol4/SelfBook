@@ -1,0 +1,36 @@
+[package]
+name = "rust_uchebnik_code"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Примеры из книги лежат в examples/ и подхватываются автоматически:
+#   cargo run --example ch06_ownership
+#
+# Разборы практикума лежат в solutions/ и подключены явно (ниже):
+#   cargo run --example sol_part2_core
+#
+# Ничего, кроме стандартной библиотеки, не требуется.
+
+[lib]
+path = "src/lib.rs"
+
+[[example]]
+name = "sol_part1_machine"
+path = "solutions/part1_machine.rs"
+
+[[example]]
+name = "sol_part2_core"
+path = "solutions/part2_core.rs"
+
+[[example]]
+name = "sol_part3_abstractions"
+path = "solutions/part3_abstractions.rs"
+
+[[example]]
+name = "sol_part4_concurrency"
+path = "solutions/part4_concurrency.rs"
+
+[[example]]
+name = "sol_part5_practice"
+path = "solutions/part5_practice.rs"
