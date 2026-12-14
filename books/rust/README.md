@@ -1,16 +1,16 @@
-# Rust: From Transistors to Safety
+# Rust: From Transistors to Security
 
 The book and its code. Part of the [SelfBook](../../README.md) project.
 
-- 📖 **Finished book (PDF, English):** [`Rust_from_transistors_to_safety.pdf`](Rust_from_transistors_to_safety.pdf)
-- 📝 **Source (markdown, English):** [`Rust_from_transistors_to_safety.md`](Rust_from_transistors_to_safety.md)
+- 📖 **Finished book (PDF, English):** [`Rust_from_transistors_to_security.pdf`](Rust_from_transistors_to_security.pdf)
+- 📝 **Source (markdown, English):** [`Rust_from_transistors_to_security.md`](Rust_from_transistors_to_security.md)
 - 🇷🇺 **Russian original:** [`Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md) · [PDF](Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf)
 - 💻 **All the code** is laid out so that every example and every solution runs with a single command.
 
 ```
 .
-├── Rust_from_transistors_to_safety.md            # the book (English)
-├── Rust_from_transistors_to_safety.pdf           # the book, PDF (English)
+├── Rust_from_transistors_to_security.md            # the book (English)
+├── Rust_from_transistors_to_security.pdf           # the book, PDF (English)
 ├── Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md   # the book (Russian)
 ├── Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.pdf  # the book, PDF (Russian)
 ├── Cargo.toml                                    # package with examples and solutions
@@ -80,7 +80,7 @@ Compiler Explorer for comparing assembly: <https://godbolt.org> (choose `rustc`)
 
 ## Building the PDF
 
-The finished PDF is in this folder: `Rust_from_transistors_to_safety.pdf`
+The finished PDF is in this folder: `Rust_from_transistors_to_security.pdf`
 (book layout, A4: cover, table of contents with page numbers, each part/chapter/appendix
 on a new page, colored callouts, syntax-highlighted code, diagrams).
 

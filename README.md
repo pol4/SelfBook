@@ -28,9 +28,9 @@ So, with an agent's help, I wrote myself a textbook.
 
 | Path | What it is |
 |---|---|
-| [`books/rust/`](books/rust/) | The first book: **"Rust: From Transistors to Safety"** — markdown, all code and solutions |
-| [`books/rust/Rust_from_transistors_to_safety.pdf`](books/rust/Rust_from_transistors_to_safety.pdf) | The finished book (A4 book layout, ~135 pages) — **English** |
-| [`books/rust/Rust_from_transistors_to_safety.md`](books/rust/Rust_from_transistors_to_safety.md) | The book source (markdown) — **English** |
+| [`books/rust/`](books/rust/) | The first book: **"Rust: From Transistors to Security"** — markdown, all code and solutions |
+| [`books/rust/Rust_from_transistors_to_security.pdf`](books/rust/Rust_from_transistors_to_security.pdf) | The finished book (A4 book layout, ~135 pages) — **English** |
+| [`books/rust/Rust_from_transistors_to_security.md`](books/rust/Rust_from_transistors_to_security.md) | The book source (markdown) — **English** |
 | [`books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md`](books/rust/Rust_uchebnik_ot_tranzistorov_do_bezopasnosti.md) | Russian original |
 | [`.kilo/skills/investigative-textbook/SKILL.md`](.kilo/skills/investigative-textbook/SKILL.md) | **The method as an agent skill** — portable to any domain |
 | [`books/rust/README.md`](books/rust/README.md) | How to run the code and rebuild the PDF |

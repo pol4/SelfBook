@@ -1,4 +1,4 @@
-# Rust: From Transistors to Safety
+# Rust: From Transistors to Security
 ### A Textbook for Engineers Who Understand the Machine but Don't Write Code Professionally
 
 ---
@@ -134,7 +134,7 @@ The book is designed for working **hands-on**:
 
 **Part V. Practice**
 17. The philosophy of errors: panic, `Result`, recovery
-18. Tools and delivery safety: cargo, clippy, dependency audit
+18. Tools and delivery security: cargo, clippy, dependency audit
 19. The final project: a mini key–value store
 · *Part V Synthesis: How the Model Turns into an Engineering Discipline*
 
@@ -2514,7 +2514,7 @@ If you need full panic isolation — `std::panic::catch_unwind`, but remember: i
 
 ---
 
-## Chapter 18. Tooling and delivery safety: cargo, clippy, dependency audit
+## Chapter 18. Tooling and delivery security: cargo, clippy, dependency audit
 
 ### 18.1. Cargo: not a "package manager" but a build system with contracts
 
@@ -2546,7 +2546,7 @@ Each line is about performance or size:
 > [!NOTE] The `dev` profile is also worth configuring
 > In the debug profile Rust keeps `overflow-checks = true` and `debug-assertions = true` — this catches overflows and errors early. For "almost-release" builds there is the `[profile.release] debug = true` profile or a custom `[profile.bench]`. Combine them: debugging with checks, release fast, but with an understanding of which checks have disappeared.
 
-### 18.3. Delivery safety: a security engineer's view
+### 18.3. Delivery security: a security engineer's view
 
 Rust closes the memory-safety class of vulnerabilities in *your* code, but **dependencies** are someone else's code. Here defence-in-depth applies:
 

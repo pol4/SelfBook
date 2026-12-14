@@ -83,7 +83,7 @@ few orthogonal principles, every decision derived from constraints, its cost and
 explicit assumptions, limits, contradictions and open questions — with progressive syntheses and a
 final concise map.
 
-The first book here is **"Rust: From Transistors to Safety"** (in Russian) — see
+The first book here is **"Rust: From Transistors to Security"** (in Russian) — see
 [`books/rust/`](books/rust/). The reusable method is the skill at
 [`.kilo/skills/investigative-textbook/SKILL.md`](.kilo/skills/investigative-textbook/SKILL.md).
 

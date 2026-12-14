@@ -33,9 +33,9 @@ LANGS = {
         "title": "Rust: от транзисторов до безопасности",
     },
     "en": {
-        "base": "Rust_from_transistors_to_safety",
+        "base": "Rust_from_transistors_to_security",
         "template": "template.en.html",
-        "title": "Rust: From Transistors to Safety",
+        "title": "Rust: From Transistors to Security",
     },
 }
 
